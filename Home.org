@@ -1,0 +1,10 @@
+Welcome to the Cubert wiki!
+
+
+Course review pros and cons
+
+
+|Chapter| [[https://developer.mozilla.org/en-US/docs/Learn][Learn web development]] |[[https://fullstackopen.com/en/part0][Fundamentals of Web apps]]|
+|1| + very basic introduction| - code shown that can not be understood by a novice|
+|1| + available in german | + excersices are available |
+|1| - it seem that there are no excercies for the first page |  |
