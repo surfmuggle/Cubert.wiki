@@ -1,7 +1,7 @@
 Welcome to the Cubert wiki!
 
 
-Course review pros and cons
+** Course review pros and cons
 
 
 |Chapter| [[https://developer.mozilla.org/en-US/docs/Learn][Learn web development]] |[[https://fullstackopen.com/en/part0][Fundamentals of Web apps]]|
