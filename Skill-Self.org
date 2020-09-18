@@ -1,0 +1,15 @@
+Skill Self assessment 0=not used, 1 = Novice, 10 = Expert
+
+|Skill|D|P|
+|Java|2|0|
+|C#|0|3-4|
+|C++|-|3-4|
+|PHP|-|1|
+|Python|-|2|
+|SQL|-|3-4|
+|HTML|2|six|
+|CSS|0|2-3|
+|JavaScript|1|0|
+
+
+
