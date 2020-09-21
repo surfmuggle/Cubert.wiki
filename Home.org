@@ -10,7 +10,7 @@ Ausbildungsjahr: 1
 Unterrichtsform: Blockunterricht
 Bildungsgangleitung: Herr Tuttas
 
-** Allgemeine Lernfelder
+** [[https://didakt.mm-bbs.de/sj2021/index.php/ansicht_controller/zeige_bildungsgang/1][Allgemeine Lernfelder]]
 Die (allgemeinen) Lernfelder 1 bis 4 werden in diesem Wiki (vorerst) nicht abgedeckt. 
 
 
