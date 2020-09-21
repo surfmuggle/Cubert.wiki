@@ -39,6 +39,15 @@ Die (allgemeinen) Lernfelder 1 bis 4 werden in diesem Wiki (vorerst) nicht abged
  * LS 6.8: Datenbank Abfragen (25 UStd)
 	 	 	
 
+** LF 6: Entwickeln und Bereitstellen von Anwendungssystemen (120 UStd drittes Jahr)	
+ 
+ * LS 6.1: Ein komplexes Softwaresystem durch Mittel der technischen Kommunikation darstelllen (40 UStd)
+ * LS 6.2: Verfahren des Softwareengineerings anwenden (30 UStd)
+ * LS 6.3: Anwendungslogik: Auftragsnummer generieren (10 UStd)
+ * LS 6.6: Anwendungslogik: Verfügbarkeit ermitteln (10 UStd)
+ * LS 6.7: Anwendungslogik: Passwort generieren (10 UStd)
+ * LS 6.8: Anwendungslogik: Report erstellen (10 UStd)
+ * LS 6.5: Designpattern verstehen und anwenden (20 UStd)
 
 ** Course review pros and cons
 
