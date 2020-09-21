@@ -34,8 +34,8 @@ Die (allgemeinen) Lernfelder 1 bis 4 werden in diesem Wiki (vorerst) nicht abged
  * LS 6.6: Grundlagen der objektorientierten Programmiersprache JAVA (65 UStd)
  * LS 6.9: Zugriff auf eine SQL Datenbank durch ein Anwendungssystem (15 UStd)
  * LS 6.7: Datenbank Entwurf (30 UStd)
- ** [[https://db.in.tum.de/teaching/ws1415/grundlagen/kapitel02.pdf?lang=de][Datenbankentwurf Folien Technischen Universität München]]
- ** [[https://wwwiti.cs.uni-magdeburg.de/biber/bibfolien5-4.pdf][Folien Uni Magdeburg]]
+   * [[https://db.in.tum.de/teaching/ws1415/grundlagen/kapitel02.pdf?lang=de][Datenbankentwurf Folien Technischen Universität München]]
+   * [[https://wwwiti.cs.uni-magdeburg.de/biber/bibfolien5-4.pdf][Folien Uni Magdeburg]]
  * LS 6.8: Datenbank Abfragen (25 UStd)
 	 	 	
 
