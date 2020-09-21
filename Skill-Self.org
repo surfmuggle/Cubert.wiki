@@ -1,4 +1,4 @@
-Skill Self assessment 0=not used, 1 = Novice, 10 = Expert
+Skill Self assessment 0=not used, 1 = Novice, 2= basics, 7=deeper understanding, 10 = Expert
 
 |Skill|D|P|
 |Java|2|0|
