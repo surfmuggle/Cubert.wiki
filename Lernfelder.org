@@ -2,19 +2,21 @@
 
 Abteilung: Informationstechnik-Teilzeit
 
-Ausbildungsberuf: Fachinformatik Anwendungsentwicklung 1. AJ, FIAE 20 J,K,L
-Ausbildungsjahr: 1
-Unterrichtsform: Blockunterricht
-Bildungsgangleitung: Herr Tuttas
+ * Ausbildungsberuf: Fachinformatik Anwendungsentwicklung 1. AJ, FIAE 20 J,K,L
+ * Ausbildungsjahr: 1
+ * Unterrichtsform: Blockunterricht
+ * Bildungsgangleitung: Herr Tuttas
+
 
 ** [[https://didakt.mm-bbs.de/sj2021/index.php/ansicht_controller/zeige_bildungsgang/1][Allgemeine Lernfelder]]
-Die (allgemeinen) Lernfelder 1 bis 4 werden in diesem Wiki (vorerst) nicht abgedeckt. 
 
+Die (allgemeinen) Lernfelder 1 bis 4 werden in diesem Wiki (vorerst) nicht abgedeckt. 
 
 ** LF 5: Software zur Verwaltung von Daten anpassen (80 UStd im ersten Jahr)
 
  * LS 5.1: Installieren und Starten einer Java Anwendung (14 UStd)
  * LS 5.2: JSON Format analysieren (4 UStd)
+     * [[https://eloquentjavascript.net/04_data.html#h_AxpOdvCznQ][Eloquent JavaScript - Chapter 4 - Data Structures: Objects and Arrays]] contains a sub-chapter about json.
  * LS 5.3: Benutzereingaben in einem Anwendungsprogramm durchführen (4 UStd)
  * LS 5.4: Daten verarbeiten (8 UStd)
  *  LS 5.5: Entscheidungen / Bedingungen anwenden. (4 UStd)
