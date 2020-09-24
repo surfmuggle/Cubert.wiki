@@ -1,4 +1,4 @@
-* Lernfelder Fachinformatik Anwendungsentwicklung 1. AJ, FIAE 20 M,N
+* Lernfelder Fachinformatik Anwendungsentwicklung
 
 Abteilung: Informationstechnik-Teilzeit
 
@@ -10,7 +10,15 @@ Abteilung: Informationstechnik-Teilzeit
 
 ** [[https://didakt.mm-bbs.de/sj2021/index.php/ansicht_controller/zeige_bildungsgang/1][Allgemeine Lernfelder]]
 
-Die (allgemeinen) Lernfelder 1 bis 4 werden in diesem Wiki (vorerst) nicht abgedeckt. 
+Die (allgemeinen) Lernfelder 1 bis 4 werden in diesem Wiki (vorerst) nicht abgedeckt.
+1. LF 1: Das Unternehmen und die eigene Rolle im Betrieb beschreiben (40 UStd)
+1. LF 2: Arbeitsplätze nach Kundenwunsch ausstatten (80 UStd)
+1. LF 3: Clients in Netzwerke einbinden (80 UStd) 
+1. LF 4: Schutzbedarfsanalyse im eigenen Arbeitsbereich durchführen (40 UStd)
+    1. LS 4.1 Den Schutzbedarf des eigenen Arbeitsbereichs feststellen und Schutzmaßnahmen ergreifen
+    1. LS 4.2 Schutzbedarf am Beispiel REPCLAST GmbH
+
+
 
 ** LF 5: Software zur Verwaltung von Daten anpassen (80 UStd im ersten Jahr)
 
