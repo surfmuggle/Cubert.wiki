@@ -14,3 +14,4 @@
    1. [JavaScript for impatient programmers](https://exploringjs.com/impatient-js/) (2019)
    1. [Exploring ES6](https://exploringjs.com/es6/index.html) was highly recommended not only because of the [font](https://jamiewilson.io/norwester/)
    1. His [List of books](https://exploringjs.com/) also contains [Tackling TypeScript](https://exploringjs.com/tackling-ts/toc.html) (50% free online)
+1. [Understanding ECMAScript 6](https://leanpub.com/understandinges6)
