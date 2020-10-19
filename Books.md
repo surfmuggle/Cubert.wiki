@@ -9,3 +9,6 @@
 1. [You Don't Know JS Yet: ](https://github.com/getify/You-Dont-Know-JS)
    1. [Get Started](https://github.com/getify/You-Dont-Know-JS/blob/2nd-ed/get-started/README.md)
    1. [Scope & Closures](https://github.com/getify/You-Dont-Know-JS/blob/2nd-ed/scope-closures/README.md)
+1. Books from Dr. Axel Rauschmayer: "In order to understand it, you should already know object-oriented programming"
+   1. [Speaking JavaScript: An In-Depth Guide for Programmers](http://speakingjs.com/es5/index.html) (2014)
+   1. [JavaScript for impatient programmers](https://exploringjs.com/impatient-js/) (2019)
