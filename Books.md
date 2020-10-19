@@ -12,3 +12,4 @@
 1. Books from Dr. Axel Rauschmayer: "In order to understand it, you should already know object-oriented programming"
    1. [Speaking JavaScript: An In-Depth Guide for Programmers](http://speakingjs.com/es5/index.html) (2014)
    1. [JavaScript for impatient programmers](https://exploringjs.com/impatient-js/) (2019)
+   1. [List of books](https://exploringjs.com/) the books [Exploring ES6](https://exploringjs.com/es6/index.html) was highly recommended not only because of the [font](https://jamiewilson.io/norwester/)
