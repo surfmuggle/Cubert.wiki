@@ -2,7 +2,7 @@
 
 ## JavaScript 
 
-### free Online Books
+### JavaScript - free online books
 
 1. [Eloquent JavaScript](https://eloquentjavascript.net/)
 1. [JavaScript Allongé](https://leanpub.com/javascriptallongesix/read) 
