@@ -55,3 +55,17 @@ Die (allgemeinen) Lernfelder 1 bis 4 werden in diesem Wiki (vorerst) nicht abged
  * LS 6.7: Anwendungslogik: Passwort generieren (10 UStd)
  * LS 6.8: Anwendungslogik: Report erstellen (10 UStd)
  * LS 6.5: Designpattern verstehen und anwenden (20 UStd)
+
+
+** Lernfeld 5 Angaben
+
+Sie sind Mitarbeiter der Innovativ GmbH und erhalten den Auftrag, eine bestehende Anwendung zu erweitern. Aktuell erfasst die Anwendung den Luftdruck und gibt diese auf der Konsole aus. Die geplante Erweiterung soll es erlauben, die Höhe von Gebäuden zu bestimmen. Dazu werden die Luftdrücke am Boden im Erdgeschoss und auf Deckenhöhe im obersten Stockwerk erfasst. Aus dem Druckunterschied ermittelt die Anwendung anschließend die Gebäudehöhe.
+
+Handlungsergebnisse:
+1. Ls 1 Installieren und Starten einer Java Anwendung: Lauffähiges System bestehend aus Server (PhyPhox) und Anwendungsprogramm.
+1. Ls 2: JSON Format analysieren: Erweitertes Anwendungsprogramm, welches einen weiteren Wert aus dem vom Server übertragenen JSON String ausließt.
+1. Ls 3 Benutzereingaben in einem Anwendungsprogramm durchführen: Erweiterte Programm um eine Eingabe, so dass die Messung erst startet wenn eine entsprechende Taste gedrückt wird.
+1. Ls 4 Daten verarbeiten:  Erweiterte Programm um eine Eingabe, so dass die Messung erst startet wenn eine entsprechende Taste gedrückt wird.
+1. Ls 5 Entscheidungen / Bedingungen anwenden: Eine um eine Plausibilitätsprüfung erweitertes Anwendungsprogramm (Struktogramme, Programmablaufplan)
+1. Ls 6 Schleifen anwenden: Erweiterung der Anwendung um eine wiederholte Messung zur Steigerung der Genauigkeit.
+1. weitere bis 5.11 
