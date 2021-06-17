@@ -151,3 +151,26 @@ WHERE ort.LNR = land.LNR
 AND land.Name = 'Frankreich'
 AND ort.Breite IN (SELECT MIN(ort.Breite) FROM ort)
 
+
+~~~
+
+SELECT ort.*
+FROM ort JOIN land on land.LNR = ort.LNR
+WHERE land.Name LIKE 'Frankreich'
+
+AND ort.Laenge = (SELECT MAX(ort.Laenge) 
+FROM ort JOIN land ON land.LNR = ort.LNR
+WHERE land.Name LIKE 'Frankreich')
+
+OR ort.Laenge= (SELECT MIN(ort.Laenge) 
+FROM ort JOIN land ON land.LNR = ort.LNR
+WHERE land.Name LIKE 'Frankreich')
+
+OR ort.Breite= (SELECT MIN(ort.Breite) 
+FROM ort JOIN land ON land.LNR = ort.LNR
+WHERE land.Name LIKE 'Frankreich')
+
+OR ort.Breite= (SELECT MAX(ort.Breite) 
+FROM ort JOIN land ON land.LNR = ort.LNR
+WHERE land.Name LIKE 'Frankreich'
+AND ort.Name LIKE 'Dunkirk')
