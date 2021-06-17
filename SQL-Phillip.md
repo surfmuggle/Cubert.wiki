@@ -11,67 +11,73 @@ FROM land JOIN ort ON ort.ONR = land.HauptONR
 WHERE ort.Breite < 0
 
 
--- 4.1
+### 4.1
+~~~
 SELECT fluss.Name AS Fluss, ort.Name AS Ort
 FROM stadtfluss JOIN ort ON stadtfluss.ONR = ort.ONR
 JOIN fluss ON stadtfluss.FNR = fluss.FNR
 WHERE fluss.Name LIKE 'Saar'
+~~~
 
 
--- 4.2
+### 4.2
+~~~
 SELECT fluss.Name AS Fluss, ort.Name AS Ort
 FROM stadtfluss JOIN ort ON stadtfluss.ONR = ort.ONR
 JOIN fluss ON stadtfluss.FNR = fluss.FNR
 WHERE ort.Name LIKE 'Hann. Münden'
+~~~
 
 
---4.3
--- Welche Orte durchfließt der Rhein in Rheinland-Pfalz? Ordne die Orte   -- nach dem Rheinkilometer.
+### 4.3 Welche Orte durchfließt der Rhein in Rheinland-Pfalz? Ordne die Orte   -- nach dem Rheinkilometer.
+~~~
 SELECT DISTINCT fluss.Name AS Fluss, ort.Name AS Ort, stadtfluss.KM AS Kilometer
 FROM stadtfluss JOIN ort ON stadtfluss.ONR = ort.ONR
 JOIN fluss ON stadtfluss.FNR = fluss.FNR
 WHERE fluss.Name LIKE 'Rhein'  AND ort.Landesteil LIKE 'Rheinland-Pfalz'
 ORDER BY stadtfluss.KM DESC
+~~~
 
-
--- 4.4
--- Welche Lände durchfließt die Donau
+### 4.4 Welche Lände durchfließt die Donau
+~~~
 SELECT DISTINCT land.Name AS Land, ort.Landesteil
 FROM stadtfluss JOIN ort ON stadtfluss.ONR = ort.ONR
 JOIN fluss ON stadtfluss.FNR = fluss.FNR
 JOIN land ON land.LNR = ort.LNR 
 WHERE fluss.Name LIKE 'Donau'
+~~~
 
 
--- 4.5
--- Welche Flüsse sind in Deutschland erfasst
+### 4.5  Welche Flüsse sind in Deutschland erfasst
+~~~
 SELECT DISTINCT fluss.Name -- , ort.Landesteil
 FROM stadtfluss JOIN ort ON stadtfluss.ONR = ort.ONR
 JOIN fluss ON stadtfluss.FNR = fluss.FNR
 JOIN land ON land.LNR = ort.LNR 
 WHERE land.Name LIKE 'Deutschland'
+~~~
 
 
--- 5.1.a
+### 5.1.a
 SELECT Count(*)
 FROM ort
 
 
--- 5.1.b
+### 5.1.b
 SELECT Count(*)
 FROM ort, land
 WHERE ort.LNR = land.LNR
 AND land.Name = 'Frankreich'
 
 
--- 5.1.c
+### 5.1.c
 SELECT land.Name AS Land, AVG(ort.Einwohner) AS Einwohner_AVG
   FROM ort, land
 WHERE land.LNR = ort.LNR
 AND land.Name = 'Frankreich'
 
 
--- 5.2
+### 5.2
 SELECT land.Name AS Land, Count(*) AS Anzahl
 FROM land, ort
 WHERE land.LNR = ort.LNR
@@ -80,7 +86,7 @@ GROUP BY land.Name
 ORDER BY Count(*) DESC
 
 
--- 5.3
+### 5.3
 SELECT kontinent.Name AS Kontinent, 
 AVG(land.Einwohner) AS AVG_Einwohner,
 MIN(land.Einwohner) AS Min_Einwohner,
