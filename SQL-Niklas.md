@@ -73,6 +73,21 @@ Nr. 9: SELECT Name, Vorname, GebDat FROM benutzer WHERE GebDat < '1980-1-1'
 	ORDER BY blog.Erstellt DESC;
 
 ## Soziales Netzwerk - Verbessern der Ausgabe
-### ## Soziales Netzwerk - Verbessern der Ausgabe, Einstieg
+### Soziales Netzwerk - Verbessern der Ausgabe, Einstieg
 * Nr. 1: Namen der Spalten kommen doppelt vor.
-* Nr. 2: SELECT benutzer.Name, benutzer.Vorname, bild.Kategorie, bild.Name FROM benutzer, bild WHERE benutzer.PNR = bild.PNR AND benutzer.Name like 'Klöbner' ORDER BY benutzer.Name
+* Nr. 2: `SELECT benutzer.Name, benutzer.Vorname, bild.Kategorie, bild.Name FROM benutzer, bild WHERE benutzer.PNR = bild.PNR AND benutzer.Name like 'Klöbner' ORDER BY benutzer.Name` Auch hier kommen Spaltennamen doppelt vor.
+
+### Soziales Netzwerk - Verbessern der Ausgabe, Übungen
+* Nr. 1: `SELECT CONCAT(benutzer.Name,', ',benutzer.Vorname) AS Name FROM benutzer, blog WHERE benutzer.PNR=blog.PNR ORDER BY Name`
+* Nr. 2: `SELECT benutzer.Name, DATEDIFF(NOW(),blog.Erstellt) AS Tage FROM benutzer, blog WHERE benutzer.PNR=blog.PNR ORDER BY Tage DESC`
+* Nr. 3: `SELECT benutzer.Name, DAYNAME(blog.Erstellt) AS Wochentag FROM benutzer, blog WHERE benutzer.PNR=blog.PNR ORDER BY Wochentag DESC`
+
+## Soziales Netzwerk - Beziehungstabellen
+### Soziales Netzwerk - Beziehungstabellen, Einstieg
+* Nr. 2: Spätestens, wenn Nutzer Mitglied mehrerer Gruppen sind, käme es zu Listeneinträgen.
+
+### Soziales Netzwerk - Beziehungstabellen, Übungen
+* Nr. 1: `SELECT benutzer.Name, benutzer.Vorname, gruppe.Name from benutzer, mitglied, gruppe WHERE benutzer.PNR=mitglied.PNR AND mitglied.GNR=gruppe.GNR AND benutzer.Name like 'Lindemann' AND benutzer.Vorname like 'Erwin'`
+* Nr. 2: `SELECT gruppe.Name, CONCAT(benutzer.Name,', ',benutzer.Vorname) AS Name FROM benutzer, gruppe, mitglied WHERE benutzer.PNR=mitglied.PNR AND mitglied.GNR=gruppe.GNR AND gruppe.Name like 'Schule ist auch Arbeit'`
+* Nr. 3: `SELECT gruppe.Name, CONCAT(benutzer.Vorname,' ',benutzer.Name) AS Name, mitglied.Beitritt FROM benutzer, gruppe, mitglied WHERE benutzer.PNR=mitglied.PNR AND mitglied.GNR=gruppe.GNR AND gruppe.Name like 'Mens sana in campari soda' ORDER BY mitglied.Beitritt ASC`
+* Nr. 4: `SELECT gruppe.Name, bild.Kategorie FROM benutzer, bild, mitglied, gruppe WHERE benutzer.PNR=bild.PNR AND benutzer.PNR=mitglied.PNR AND mitglied.GNR=gruppe.GNR AND bild.Kategorie like 'Auto'`
