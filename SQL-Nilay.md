@@ -38,22 +38,42 @@ SELECT ort.Name, ort.Breite FROM ort JOIN land ON ort.LNR = land.LNR WHERE Breit
 ``SELECT ort.Name, ort.Breite FROM ort JOIN land ON ort.LNR = land.LNR WHERE Breite > 65 ORDER BY ort.Breite DESC; ``
 
 2 .)
-`SELECT fluss.Name FROM fluss`
-`JOIN stadtfluss ON fluss.FNR = stadtfluss.FNR`
-`JOIN ort ON stadtfluss.ONR = ort.ONR`
-`WHERE ort.Name like 'Hann. Münden';`
+SELECT fluss.Name FROM fluss
+JOIN stadtfluss ON fluss.FNR = stadtfluss.FNR
+JOIN ort ON stadtfluss.ONR = ort.ONR
+WHERE ort.Name like 'Hann. Münden';
 
 3 .)
-`SELECT ort.Name, stadtfluss.KM FROM ort`
-`JOIN stadtfluss ON ort.ONR = stadtfluss.ONR`
-`JOIN fluss ON stadtfluss.FNR = fluss.FNR`
-`WHERE ort.Landesteil like 'Rheinland-Pfalz' AND fluss.Name like 'Rhein'`
-`ORDER BY stadtfluss.KM ASC;`
+SELECT ort.Name, stadtfluss.KM FROM ort
+JOIN stadtfluss ON ort.ONR = stadtfluss.ONR
+JOIN fluss ON stadtfluss.FNR = fluss.FNR
+WHERE ort.Landesteil like 'Rheinland-Pfalz' AND fluss.Name like 'Rhein'
+ORDER BY stadtfluss.KM ASC;
 
 4 .)
-`SELECT DISTINCT land.Name FROM land`
-`JOIN ort ON land.LNR = ort.LNR`
-`JOIN stadtfluss ON ort.ONR = stadtfluss.ONR`
-`JOIN fluss ON stadtfluss.FNR = fluss.FNR`
-`WHERE fluss.Name like 'Donau';`
+SELECT DISTINCT land.Name FROM land
+JOIN ort ON land.LNR = ort.LNR
+JOIN stadtfluss ON ort.ONR = stadtfluss.ONR
+JOIN fluss ON stadtfluss.FNR = fluss.FNR
+WHERE fluss.Name like 'Donau';
 
+
+5 .)
+SELECT DISTINCT fluss.Name FROM fluss
+JOIN stadtfluss ON fluss.FNR = stadtfluss.FNR
+JOIN ort ON stadtfluss.ONR = ort.ONR
+JOIN land on ort.LNR = land.LNR
+WHERE land.Name like 'Deutschland';
+
+6 .)
+
+CREATE TABLE sprache (
+SprachID int NOT NULL AUTO_INCREMENT PRIMARY KEY,
+Name varchar(255) NOT NULL
+);
+
+CREATE TABLE laendersprache (
+FOREIGN KEY (LNR) REFERENCES land(LNR) PRIMARY KEY,
+FOREIGN KEY (SprachID) REFERENCES sprache(SprachID),
+Anteil float(3,2)
+);
