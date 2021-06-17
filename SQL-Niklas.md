@@ -1,13 +1,17 @@
 Relationale Datenbanken:
-Nr. 3: SELECT Name, Einwohner, Hauptstadt FROM land ORDER BY Einwohner DESC
-Nr. 4: SELECT Name FROM land WHERE Kontinent like 'Europa'
-Nr. 5: SELECT Name, Einwohner FROM land WHERE Einwohner BETWEEN 10 AND 100
-	ORDER BY Einwohner DESC
-Nr. 6: SELECT Name FROM ort WHERE Name like '%Arm%' OR '%Bein%'
+* Nr. 3: `SELECT Name, Einwohner, Hauptstadt FROM land ORDER BY Einwohner DESC`
+* Nr. 4: `SELECT Name FROM land WHERE Kontinent like 'Europa'`
+* Nr. 5: `SELECT Name, Einwohner FROM land WHERE Einwohner BETWEEN 10 AND 100`
+	`ORDER BY Einwohner DESC`
+* Nr. 6: 
+
+~~~
+SELECT Name FROM ort WHERE Name like '%Arm%' OR '%Bein%'`
 	UNION
 	SELECT Name FROM land WHERE Name like '%Arm%' OR '%Bein%'
-Nr. 7: SELECT Name FROM ort WHERE Laenge < 7.7689 AND Land like 'Deutschland'
-Nr. 8: SELECT Name FROM land WHERE Kontinent like 'Asien' OR 'Australien'
+~~~
+* Nr. 7: SELECT Name FROM ort WHERE Laenge < 7.7689 AND Land like 'Deutschland'
+* Nr. 8: SELECT Name FROM land WHERE Kontinent like 'Asien' OR 'Australien'
 Verknüpfung von Daten:
 Nr. 4: SELECT land.Name, land.Einwohner, kontinent.Name
 	FROM land, kontinent
@@ -45,21 +49,25 @@ Nr. 6: SELECT Name, Vorname FROM benutzer WHERE Email like '%@oohay.de'
 Nr. 7: SELECT Name, Vorname FROM benutzer WHERE Strasse OR HausNr OR Ort IS NULL
 Nr. 8: SELECT Name FROM gruppe WHERE Name like '%FCK%' ORDER BY Name DESC
 Nr. 9: SELECT Name, Vorname, GebDat FROM benutzer WHERE GebDat < '1980-1-1'
-Soziales Netzwerk - Verknüpfen von Daten
-Soziales Netzwerk - Verknüpfen von Daten, Einstieg
-Nr. 1: SELECT * FROM benutzer WHERE Name like 'Lindemann' AND Ort like 'Bingen am Rhein'
-Nr. 2: SELECT * FROM bild WHERE Nutzer like '%Bülow'- es gibt mehrere Nutzer, die Bülow im Namen haben
-Nr. 3: SELECT * FROM benutzer, bild - Es wird ein cross join hergestellt
-Nr. 4: SELECT * FROM benutzer WHERE PNR=PNR - Identifizierungsproblem
-Soziales Netzwerk - Verknüpfen von Daten, Übungen
-Nr. 4a: SELECT * FROM benutzer, bild WHERE benutzer.PNR=bild.PNR AND bild.Name like 'bus.jpg' - Ernst H.
-Nr. 4b: SELECT * FROM benutzer, bild WHERE benutzer.PNR=bild.PNR AND benutzer.Name like 'Klöbner' - 10 Bilder gespeichert
-Nr. 4c: SELECT benutzer.Ort, bild.Name FROM benutzer, bild WHERE benutzer.PNR=bild.PNR ORDER BY benutzer.Ort
-Nr. 5a: SELECT benutzer.Name, blog.Nachricht FROM benutzer, blog
+
+## Soziales Netzwerk - Verknüpfen von Daten
+### Soziales Netzwerk - Verknüpfen von Daten, Einstieg
+
+* Nr. 1: SELECT * FROM benutzer WHERE Name like 'Lindemann' AND Ort like 'Bingen am Rhein'
+* Nr. 2: SELECT * FROM bild WHERE Nutzer like '%Bülow'- es gibt mehrere Nutzer, die Bülow im Namen haben
+* Nr. 3: SELECT * FROM benutzer, bild - Es wird ein cross join hergestellt
+* Nr. 4: SELECT * FROM benutzer WHERE PNR=PNR - Identifizierungsproblem
+
+### Soziales Netzwerk - Verknüpfen von Daten, Übungen
+
+* Nr. 4a: SELECT * FROM benutzer, bild WHERE benutzer.PNR=bild.PNR AND bild.Name like 'bus.jpg' - Ernst H.
+* Nr. 4b: SELECT * FROM benutzer, bild WHERE benutzer.PNR=bild.PNR AND benutzer.Name like 'Klöbner' - 10 Bilder gespeichert
+* Nr. 4c: SELECT benutzer.Ort, bild.Name FROM benutzer, bild WHERE benutzer.PNR=bild.PNR ORDER BY benutzer.Ort
+* Nr. 5a: SELECT benutzer.Name, blog.Nachricht FROM benutzer, blog
 	WHERE benutzer.PNR=blog.PNR ORDER BY blog.Erstellt DESC
-Nr. 5b: SELECT benutzer.Name, blog.Nachricht FROM benutzer, blog
+* Nr. 5b: SELECT benutzer.Name, blog.Nachricht FROM benutzer, blog
 	WHERE benutzer.PNR=blog.PNR AND benutzer.Name like 'Klöbner' ORDER BY blog.Erstellt DESC
-Nr. 5c: SELECT benutzer.Name, blog.Nachricht, bild.Name, blog.Erstellt
+* Nr. 5c: SELECT benutzer.Name, blog.Nachricht, bild.Name, blog.Erstellt
 	FROM benutzer, blog, bild
 	WHERE benutzer.PNR=blog.PNR AND blog.Erstellt > '2013-4-1'
 	ORDER BY blog.Erstellt DESC;
