@@ -1,17 +1,29 @@
--- 3.1
+
+### 4.1.3.4  Verbessern der Ausgabe - [Übungen](https://www.inf-schule.de/information/datenbanksysteme/terra/ausgabeverbessern/uebungen)
+
+
+Aufgabe 1
+~~~
 SELECT ort.Name AS Ortsname, ort.Breite AS Breitengrad, land.Name AS Landesname
 FROM ort JOIN land ON ort.LNR = land.LNR
 WHERE ort.Breite > 65
 ORDER BY ort.Breite ASC
+~~~
 
 
--- 3.2
+Aufgabe  3 Welche Länder liegen südlich des Äquators (Ausgabe des Landesnamens)?
+
+~~~
 SELECT land.Name, ort.Name
 FROM land JOIN ort ON ort.ONR = land.HauptONR
 WHERE ort.Breite < 0
+~~~
 
 
-### 4.1
+### 4.1.4.3 Beziehungstabellen [Übungen](https://www.inf-schule.de/information/datenbanksysteme/terra/beziehungstabelle/uebungen)
+
+
+Aufgabe 4
 ~~~
 SELECT fluss.Name AS Fluss, ort.Name AS Ort
 FROM stadtfluss JOIN ort ON stadtfluss.ONR = ort.ONR
@@ -19,8 +31,6 @@ JOIN fluss ON stadtfluss.FNR = fluss.FNR
 WHERE fluss.Name LIKE 'Saar'
 ~~~
 
-
-### 4.2
 ~~~
 SELECT fluss.Name AS Fluss, ort.Name AS Ort
 FROM stadtfluss JOIN ort ON stadtfluss.ONR = ort.ONR
