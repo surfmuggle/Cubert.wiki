@@ -67,6 +67,17 @@ JOIN land ON land.LNR = ort.LNR
 WHERE land.Name LIKE 'Deutschland'
 ~~~
 
+## 4.1.4 Beziehungstabellen
+
+### 4.1.4.3 Übungen
+
+Entwerfe eine Erweiterung der Datenbank für folgende Aufgabe:
+
+Es sollen die Sprachen der Erde erfasst werden. Für jedes Land wird dabei zugeordnet, welche Sprache(n) dort gesprochen werden. Als zusätzliche Information kann man speichern, wie viel Prozent der Bevölkerung jeweils die Sprache sprechen.
+
+
+## 4.1.5. Ergebnisse Zusammenfassen
+
 
 ### 5.1.a
 SELECT Count(*)
