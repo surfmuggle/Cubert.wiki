@@ -1,4 +1,4 @@
-###  4.3.1 
+###  4.1.3.1 [ausgabeverbessern - einstieg_ausgabe](https://www.inf-schule.de/information/datenbanksysteme/terra/ausgabeverbessern/einstieg_ausgabe)
 ###  Aufgabe 1:
 `SELECT land.Name, ort.Einwohner, ort.Name`
   `FROM ort, land`
@@ -17,11 +17,16 @@ Liste die Länder Namen in denen es Millionenstädte gibt
  WHERE ort.Einwohner > 10000000 ORDER BY ort.Einwohner DESC;
 ~~~
 
-`*  SELECT ort.Name, ort.Einwohner, land.Name, kontinent.name FROM ort JOIN land ON ort.LNR=land.LNR JOIN kontinent ON land.KNR = kontinent.KNR `
-`* WHERE ort.Einwohner >= 1000000 AND kontinent.name = 'Europa' ORDER BY ort.Einwohner DESC;`
+A 5) Orte > 10 Mio Einwohner mit Land absteigend sortiert
+     Orte > 1 Mio Einwohner in Europa
+     Orte > 1 Mio Einwohner Where Land Einwohner < 10 Mio
+     Haupstädte der Länder
+~~~
+SELECT ort.Name, ort.Einwohner, land.Name, kontinent.name FROM ort JOIN land ON ort.LNR=land.LNR JOIN kontinent ON land.KNR = kontinent.KNR 
+WHERE ort.Einwohner >= 1000000 AND kontinent.name = 'Europa' ORDER BY ort.Einwohner DESC;
 
-`*  SELECT ort.Name, ort.Einwohner, land.Einwohner FROM ort JOIN land ON ort.LNR = land.LNR WHERE ort.Einwohner > 1000000 AND land.Einwohner < 10;`
-
+SELECT ort.Name, ort.Einwohner, land.Einwohner FROM ort JOIN land ON ort.LNR = land.LNR WHERE ort.Einwohner > 1000000 AND land.Einwohner < 10;
+~~~
 
 1.)
 SELECT ort.Name, ort.Breite FROM ort JOIN land ON ort.LNR = land.LNR WHERE Breite > 65 ORDER BY ort.Breite DESC; 
