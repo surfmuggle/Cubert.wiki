@@ -71,3 +71,8 @@ Nr. 9: SELECT Name, Vorname, GebDat FROM benutzer WHERE GebDat < '1980-1-1'
 	FROM benutzer, blog, bild
 	WHERE benutzer.PNR=blog.PNR AND blog.Erstellt > '2013-4-1'
 	ORDER BY blog.Erstellt DESC;
+
+## Soziales Netzwerk - Verbessern der Ausgabe
+### ## Soziales Netzwerk - Verbessern der Ausgabe, Einstieg
+* Nr. 1: Namen der Spalten kommen doppelt vor.
+* Nr. 2: SELECT benutzer.Name, benutzer.Vorname, bild.Kategorie, bild.Name FROM benutzer, bild WHERE benutzer.PNR = bild.PNR AND benutzer.Name like 'Klöbner' ORDER BY benutzer.Name
