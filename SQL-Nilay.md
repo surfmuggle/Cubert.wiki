@@ -9,12 +9,14 @@
 * Welches Problem gibt es mit den Spaltenüberschriften?
  Das Problem bei der Überschrift liegt hierbei, dass für Das Land und die Hauptstadt die Überschrift "Name" verwendet wird.
 
+## Aufgabe 2
 Ich wollte die Zweite Aufgabe lösen, in der ich alle Hauptstädte ausgeben sollte die Millionenstädte sind doch kriege immer Fehlermeldungen.
 
-`SELECT land.Name, ort.Einwohner, ort.Name`
-  `FROM ort, land`
- `WHERE land.HauptONR > 1000000`
- `ORDER BY ort.Einwohner DESC`
+---
+SELECT land.Name, ort.Einwohner, ort.Name FROM ort, land
+WHERE land.HauptONR > 1000000
+ORDER BY ort.Einwohner DESC
+---
 
 Anfrage fehlgeschlagen: The SELECT would examine more than MAX_JOIN_SIZE rows; check your WHERE and use SET SQL_BIG_SELECTS=1 or SET MAX_JOIN_SIZE=# if the SELECT is okay
 
