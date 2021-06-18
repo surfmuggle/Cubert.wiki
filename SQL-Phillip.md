@@ -158,7 +158,8 @@ SELECT ort.*
 FROM ort JOIN land on land.LNR = ort.LNR
 WHERE land.Name LIKE 'Frankreich'
 
-AND ort.Laenge = (SELECT MAX(ort.Laenge) 
+AND 
+(ort.Laenge = (SELECT MAX(ort.Laenge) 
 FROM ort JOIN land ON land.LNR = ort.LNR
 WHERE land.Name LIKE 'Frankreich')
 
@@ -172,5 +173,4 @@ WHERE land.Name LIKE 'Frankreich')
 
 OR ort.Breite= (SELECT MAX(ort.Breite) 
 FROM ort JOIN land ON land.LNR = ort.LNR
-WHERE land.Name LIKE 'Frankreich'
-AND ort.Name LIKE 'Dunkirk')
+WHERE ort.LNR LIKE 'F'))
