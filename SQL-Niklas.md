@@ -91,3 +91,16 @@ Nr. 9: SELECT Name, Vorname, GebDat FROM benutzer WHERE GebDat < '1980-1-1'
 * Nr. 2: `SELECT gruppe.Name, CONCAT(benutzer.Name,', ',benutzer.Vorname) AS Name FROM benutzer, gruppe, mitglied WHERE benutzer.PNR=mitglied.PNR AND mitglied.GNR=gruppe.GNR AND gruppe.Name like 'Schule ist auch Arbeit'`
 * Nr. 3: `SELECT gruppe.Name, CONCAT(benutzer.Vorname,' ',benutzer.Name) AS Name, mitglied.Beitritt FROM benutzer, gruppe, mitglied WHERE benutzer.PNR=mitglied.PNR AND mitglied.GNR=gruppe.GNR AND gruppe.Name like 'Mens sana in campari soda' ORDER BY mitglied.Beitritt ASC`
 * Nr. 4: `SELECT gruppe.Name, bild.Kategorie FROM benutzer, bild, mitglied, gruppe WHERE benutzer.PNR=bild.PNR AND benutzer.PNR=mitglied.PNR AND mitglied.GNR=gruppe.GNR AND bild.Kategorie like 'Auto'`
+
+## Soziales Netzwerk - Ergebnisse zusammenfassen
+### Soziales Netzwerk - Ergebnisse zusammenfassen, Einstieg
+* Nr. 1: `SELECT COUNT(*) As Anzahl FROM benutzer WHERE GebDat < '1971-1-1'`
+* Nr. 2: `SELECT COUNT(*) As Anzahl FROM benutzer, mitglied, gruppe WHERE benutzer.PNR=mitglied.PNR AND mitglied.GNR=gruppe.GNR AND gruppe.Name like 'DAM - Die Anonymen Mathematiker'` - 51
+
+### Soziales Netzwerk - Ergebnisse zusammenfassen, Übungen
+* Nr. 1a: `SELECT bild.Kategorie, COUNT(*) As Anzahl FROM benutzer, bild WHERE benutzer.PNR=bild.PNR GROUP BY bild.Kategorie`
+* Nr. 1b: `SELECT bild.Kategorie, COUNT(*) As Anzahl FROM benutzer, bild WHERE benutzer.PNR=bild.PNR GROUP BY bild.Kategorie ORDER BY Anzahl DESC`
+* Nr. 1c: `SELECT bild.Kategorie, COUNT(*) As Anzahl FROM benutzer, bild WHERE benutzer.PNR=bild.PNR GROUP BY bild.Kategorie HAVING Anzahl > 5 ORDER BY Anzahl DESC`
+* Nr. 2a: `SELECT benutzer.Ort, COUNT(*) AS Anzahl FROM benutzer GROUP BY benutzer.Ort ORDER BY Anzahl DESC`
+* Nr. 2b: `SELECT benutzer.Ort, COUNT(*) AS Anzahl FROM benutzer GROUP BY benutzer.Ort HAVING Anzahl > 10 ORDER BY Anzahl DESC`
+* Nr. 3: `SELECT CONCAT(benutzer.Vorname,' ',benutzer.Name) AS Name, MAX(blog.Erstellt) FROM benutzer, blog WHERE benutzer.PNR=blog.PNR GROUP BY Name`
