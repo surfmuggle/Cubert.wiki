@@ -145,15 +145,11 @@ GROUP BY land.Name
 ORDER BY land.Einwohner DESC
 
 
-SELECT ort.Name, ort.Breite, ort.Laenge
-FROM ort, land
-WHERE ort.LNR = land.LNR
-AND land.Name = 'Frankreich'
-AND ort.Breite IN (SELECT MIN(ort.Breite) FROM ort)
+
 
 
 ~~~
-
+-- 5.7
 SELECT ort.*
 FROM ort JOIN land on land.LNR = ort.LNR
 WHERE land.Name LIKE 'Frankreich'
