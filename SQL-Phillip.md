@@ -180,9 +180,9 @@ WHERE ort.LNR LIKE 'F'))
 ~~~
 
 
-##4.1.6.4 Übungen
-
-###6.4.1
+## 4.1.6.4 Übungen
+ 
+### 6.4.1
 ~~~
 SELECT zufluss.Name AS Zufluss, ziel.Name AS Ziel
   FROM fluss AS ziel, fluss AS zufluss
@@ -190,7 +190,7 @@ SELECT zufluss.Name AS Zufluss, ziel.Name AS Ziel
    AND zufluss.Name = 'Amper'
 ~~~
 
-###6.4.3
+### 6.4.3
 ~~~
 SELECT DISTINCT zufluss.Name AS Zufluss, ziel.Name AS Ziel, land.Name AS Land
   FROM fluss AS ziel, fluss AS zufluss JOIN stadtfluss ON zufluss.FNR = stadtfluss.FNR JOIN ort ON stadtfluss.ONR = ort.ONR JOIN land ON ort.LNR = land.LNR
@@ -200,11 +200,11 @@ SELECT DISTINCT zufluss.Name AS Zufluss, ziel.Name AS Ziel, land.Name AS Land
 ~~~
 
 
-#4.2
+# 4.2
 
-##4.2.2
+## 4.2.2
 
-###4.2.2.4
+### 4.2.2.4
 a.
 ~~~
 SELECT benutzer.Name, benutzer.Vorname, bild.PNR
@@ -227,7 +227,7 @@ WHERE bild.Kategorie LIKE 'Landschaft'
 ORDER BY benutzer.Ort AND benutzer.Name
 ~~~
 
-###4.2.2.5
+### 4.2.2.5
 a.
 ~~~
 SELECT benutzer.Name, blog.Nachricht, blog.Erstellt AS Date
