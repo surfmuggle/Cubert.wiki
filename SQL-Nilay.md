@@ -77,3 +77,10 @@ FOREIGN KEY (LNR) REFERENCES land(LNR) PRIMARY KEY,
 FOREIGN KEY (SprachID) REFERENCES sprache(SprachID),
 Anteil float(3,2)
 );
+
+
+## Soziales Netzwerk
+
+1): SELECT * FROM benutzer WHERE Name like 'Lindemann' AND WHERE Ort like 'Bingen am Rhein'
+2): SELECT * FROM bild WHERE Nutzer like '%Bülow'
+* Es wurden mehrere treffer erziehlt mit dem Nachnamen Bülow
