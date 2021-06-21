@@ -179,3 +179,67 @@ FOREIGN KEY (SprachID) REFERENCES sprache(SprachID),
 Anteil float(3,2)
 );
 
+4.2.1.1
+https://www.inf-schule.de/information/datenbanksysteme/gbuch/relationaledb/einstieg_soznw
+A1
+Ich kann python noch nicht, können wir das mit dir in der Besprechung durchgehen?
+
+
+
+4.2.1.2
+A2
+Vorteile: Alle datensätze sind schneller gefüllt und zentral erreichbar. 
+ 
+Nachteile: Datensätze könnten sich doppeln , wenn jeder nach seinem system eintragungen macht 
+und die struktur der Daten in jedem blatt unterschiedlich ist könnte es zu fehlern/unstimmigkeiten kommen.
+
+
+
+4.2.1.3
+A1
+
+SELECT erlaubt einen bestimmten oder unbestimmten teil auszuwählen, FROM sagt in dieser Query aus welcher tabelle die Daten kommen sollen, WHERE legt 
+die Bedingungen fest nach denen die Tablle gefiltert wird.
+
+ 
+4.2.1.3
+A2
+
+SELECT ort FROM benutzer WHERE ort LIKE 'Speyer';
+
+SELECT ort, name, GebDat FROM benutzer WHERE ort LIKE 'Mainz'
+
+
+
+4.2.1.6
+
+A1
+
+SchülerID (int), Vorname (varchar(70)), Nachname (varchar(70)), (Gebutsdatum(TIMESTAMP)), SchulMail (Varchar(100))
+
+1, Ana, Schulz, 2000-01-01 00:00:00, ana.schulz@schule.com
+2, Max, Mustermann, 1910-12-31 23:59:59, max.mustermann@schule.com
+
+
+
+A2
+
+Es dürfen nur einfache daten in einer tabellenspalte gespeichert werden
+in dieser tabelle wurden bei den Fächern und der KFZ Listen gespeichert.
+
+
+A3 SELECT Name, Vorname, GebDat FROM benutzer ORDER BY GebDat DESC; 
+
+A4 SELECT Name, Email FROM benutzer WHERE Ort like 'Pirmasens'; 
+
+A5 SELECT Nutzer, Name FROM bild WHERE Name like 'bus.jpg'; 
+
+A6 SELECT Name, Vorname FROM benutzer WHERE Email like '%@oohay.de'; 
+
+A7 SELECT Name, Vorname FROM benutzer WHERE Strasse OR HausNr OR Ort IS NULL; 
+
+A8 SELECT Name FROM gruppe WHERE Name like '%FCK%' ORDER BY Name DESC; 
+
+A9 SELECT Name, Vorname, GebDat FROM benutzer WHERE GebDat < '1980-1-1';
+
+
