@@ -104,3 +104,10 @@ Nr. 9: SELECT Name, Vorname, GebDat FROM benutzer WHERE GebDat < '1980-1-1'
 * Nr. 2a: `SELECT benutzer.Ort, COUNT(*) AS Anzahl FROM benutzer GROUP BY benutzer.Ort ORDER BY Anzahl DESC`
 * Nr. 2b: `SELECT benutzer.Ort, COUNT(*) AS Anzahl FROM benutzer GROUP BY benutzer.Ort HAVING Anzahl > 10 ORDER BY Anzahl DESC`
 * Nr. 3: `SELECT CONCAT(benutzer.Vorname,' ',benutzer.Name) AS Name, MAX(blog.Erstellt) FROM benutzer, blog WHERE benutzer.PNR=blog.PNR GROUP BY Name`
+
+## Soziales Netzwerk - Beziehungen innerhalb Tabellen
+### Soziales Netzwerk - Beziehungen innerhalb Tabellen, Übungen
+* Nr. 1: `SELECT werber.Name, werber.Vorname FROM benutzer AS neuer, benutzer AS werber WHERE neuer.WerberPNR = werber.PNR AND neuer.Email like 'lindemannerwin71@elgoog.com'`
+* Nr. 2: `SELECT freund.* FROM benutzer, freund WHERE benutzer.Name like 'Böhmer' AND benutzer.Vorname like 'Siegmund' AND (benutzer.PNR=freund.PNR1 OR benutzer.PNR=freund.PNR2)` ;freund2 view: `SELECT freund2.* FROM freund2, benutzer WHERE benutzer.Name='Böhmer' AND benutzer.Vorname='Siegmund' AND benutzer.PNR=freund2.PNR1`
+* Nr. 3: `SELECT COUNT(*) AS AnzahlFreunde FROM benutzer, freund WHERE benutzer.Name like 'Hagedorn' AND benutzer.Vorname like 'Norbert' AND (benutzer.PNR=freund.PNR1 OR benutzer.PNR=freund.PNR2)` ;freund2 view: `SELECT COUNT(*) AS AnzahlFreunde FROM freund2, benutzer WHERE benutzer.Name='Hagedorn' AND benutzer.Vorname='Norbert' AND benutzer.PNR=freund2.PNR1 `
+* Nr. 4: `SELECT COUNT(*) AS AnzahlWerber FROM benutzer, hierarchie WHERE benutzer.PNR=hierarchie.ElternPNR AND benutzer.Name='Winkelmann' AND benutzer.Vorname='Paul'`
