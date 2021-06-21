@@ -113,3 +113,66 @@ Erweiterung: Sortiere nach der Anzahl der Städte absteigend.
 
 ### 4.2.2.4 Fachkonzept - Beziehungen zwischen Tabellen
 
+
+### Einstieg in Soziales Netzwerk 4.2.1.1
+### Aufgabe 2
+
+Welche Vorteile bringt dieses Vorgehen? Welche Probleme entstehen dabei?
+
+Vorteile: 
+Alle Datensätze sind schneller gefüllt und zentral ereichbar
+
+Nachteile: 
+Datensätze können sich doppeln
+wenn jeder nach seinem System eintragungen macht und die Struktur auf jedem Blatt unterschiedlich ist, könnte es zu Unstimmigkeiten kommen.
+
+Einstieg- Datenabfrage 
+
+### Aufgabe 1
+Was bedeuten die einzelnen Teile (SELECT / FROM / WHERE) des SQL-Befehls?
+SELECT = Erlaubt einen bestimmten oder unbestimmten Teil auszuwählen
+FROM = Sagt in dieser Query aus welcher Tabelle die Daten kommen
+WHERE = Legt die Bedingung fest nach den die Tabelle gefiltert wird 
+
+### Aufgabe 2
+
+a: `SELECT *`
+  `FROM benutzer`
+ `WHERE ort = 'Speyer`'
+
+b:` SELECT  Name, GebDat`
+  `FROM benutzer`
+ `WHERE ort = 'Mainz'`
+
+### 4.2.1.6 Übungen
+### Aufgabe 1
+SchülerID (int), Vorname (varchar(70)), Nachname (varchar(70)), (Gebutsdatum(TIMESTAMP)), SchulMail (Varchar(100))
+
+1, Ana, Schulz, 2000-01-01 00:00:00, ana.schulz@schule.com
+2, Max, Mustermann, 1910-12-31 23:59:59, max.mustermann@schule.com
+
+### Aufgabe 2
+Es dürfen nur einfach Werte und keine Listen gespeichert werden.
+In dieser Tabelle wurden bei den Fächern und der KFZ Listen gespeichert.
+
+Aufgabe 3
+`SELECT Name, Vorname, GebDat FROM benutzer ORDER BY GebDat DESC`
+
+Aufgabe 4
+`SELECT Name, Email FROM benutzer WHERE Ort like 'Pirmasens'`
+
+Aufgabe 5
+`SELECT Nutzer, Name FROM bild WHERE Name like 'bus.jpg'`
+
+Aufgabe 6
+`SELECT Name, Vorname FROM benutzer WHERE Email like '%@oohay.de'`
+
+Aufgabe 7
+`SELECT Name, Vorname FROM benutzer WHERE Strasse OR HausNr OR Ort IS NULL`
+
+Aufgabe 8
+`SELECT Name FROM gruppe WHERE Name like '%FCK%' ORDER BY Name DESC`
+
+Aufgabe 9
+`SELECT Name, Vorname, GebDat FROM benutzer WHERE GebDat < '1980-1-1'`
+
