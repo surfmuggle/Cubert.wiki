@@ -204,22 +204,46 @@ SELECT DISTINCT zufluss.Name AS Zufluss, ziel.Name AS Ziel, land.Name AS Land
 
 ##4.2.2
 
-###4.2.2.1
-~~~
-~~~
-
-###4.2.2.2
-~~~
-~~~
-
-###4.2.2.3
-~~~
-~~~
-
 ###4.2.2.4
+a.
 ~~~
+SELECT benutzer.Name, benutzer.Vorname, bild.PNR
+FROM benutzer JOIN bild ON benutzer.PNR = bild.PNR
+WHERE bild.Name LIKE 'bus.jpg'
+~~~
+
+b.
+~~~
+SELECT benutzer.Name, bild.PNR, bild.Name
+FROM benutzer JOIN bild ON benutzer.PNR = bild.PNR
+WHERE benutzer.Name LIKE '%Klöbner%'
+~~~
+
+c.
+~~~
+SELECT benutzer.Name, benutzer.Ort, bild.Kategorie
+FROM benutzer JOIN bild ON benutzer.PNR = bild.PNR
+WHERE bild.Kategorie LIKE 'Landschaft'
+ORDER BY benutzer.Ort AND benutzer.Name
 ~~~
 
 ###4.2.2.5
+a.
 ~~~
+SELECT benutzer.Name, blog.Nachricht, blog.Erstellt AS Date
+FROM benutzer JOIN blog ON benutzer.PNR = blog.PNR
+ORDER BY blog.Erstellt DESC
+~~~
+
+b.
+~~~
+SELECT benutzer.Name, blog.Nachricht, blog.Erstellt AS Date
+FROM benutzer JOIN blog ON benutzer.PNR = blog.PNR
+WHERE benutzer.Name LIKE '%Klöbner%'
+~~~
+
+c.
+~~~
+SELECT benutzer.Name, blog.Nachricht, blog.Erstellt AS Date, bild.BildNr
+FROM benutzer JOIN blog ON benutzer.PNR = blog.PNR JOIN bild ON blog.PNR = bild.PNR
 ~~~
