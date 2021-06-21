@@ -79,6 +79,20 @@ Anteil float(3,2)
 );
 
 
+### Aufgabe 1
+Wie viele Orte sind insgesamt in der Datenbank? : `SELECT Count(*) FROM ort`
+Wie viele Orte sind davon in Frankreich? :` SELECT Count(*) FROM ort, land WHERE ort.LNR = land.LNR AND land.Name = 'Frankreich'`
+Was ist die durchschnittliche Einwohnerzahl der französischen Orte? :  `SELECT land.Name AS Land, AVG(ort.Einwohner) AS Einwohner_AVG FROM ort, land WHERE land.LNR = ort.LNR AND land.Name = 'Frankreich'`
+
+### Aufgabe 2
+In welchen Staaten liegen Millionenstädte (mehr als 1 Mio. Einwohner)?
+Zähle die Anzahl der Städte pro Land!
+
+Erweiterung: Sortiere nach der Anzahl der Städte absteigend.
+`SELECT land.Name AS Land, Count() AS Anzahl FROM land, ort WHERE land.LNR = ort.LNR AND ort.Einwohner > 1000000 GROUP BY land.Name ORDER BY Count() DESC`
+
+
+
 ## Soziales Netzwerk
 
 1): SELECT * FROM benutzer WHERE Name like 'Lindemann' AND WHERE Ort like 'Bingen am Rhein'
