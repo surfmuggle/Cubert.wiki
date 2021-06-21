@@ -98,3 +98,7 @@ Erweiterung: Sortiere nach der Anzahl der Städte absteigend.
 1): SELECT * FROM benutzer WHERE Name like 'Lindemann' AND WHERE Ort like 'Bingen am Rhein'
 2): SELECT * FROM bild WHERE Nutzer like '%Bülow'
 * Es wurden mehrere treffer erziehlt mit dem Nachnamen Bülow
+
+## 4.2 Datenbank für soz. Netzwerke
+
+### 4.2.2.4 Fachkonzept - Beziehungen zwischen Tabellen
