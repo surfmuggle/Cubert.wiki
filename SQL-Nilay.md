@@ -99,11 +99,17 @@ Erweiterung: Sortiere nach der Anzahl der Städte absteigend.
 
 ## 4.2 Datenbank für soz. Netzwerke
 
-### 4.2.2.4 Fachkonzept - Beziehungen zwischen Tabellen
 
 ### 4.2.3 Datenbank für Soz. Netzwerk / Verbessern der Ausgabe / [Einstieg - Probleme der Ausgabe] 
 (https://www.inf-schule.de/information/datenbanksysteme/gbuch/ausgabeverbessern/einstieg_ausgabe)
 
+
+### 4.2.2.3: Datenbank für Soz. Netzwerk (gbuch) / Verknüpfen von Daten / [Einstieg - Daten zuordnen](https://www.inf-schule.de/information/datenbanksysteme/gbuch/datenverknuepfen/einstieg_daten_zuordnen)
+
 1): SELECT * FROM benutzer WHERE Name like 'Lindemann' AND WHERE Ort like 'Bingen am Rhein'
 2): SELECT * FROM bild WHERE Nutzer like '%Bülow'
 * Es wurden mehrere treffer erziehlt mit dem Nachnamen Bülow
+
+
+### 4.2.2.4 Fachkonzept - Beziehungen zwischen Tabellen
+
