@@ -181,6 +181,7 @@ WHERE ort.LNR LIKE 'F'))
 
 
 ##4.1.6.4 Übungen
+
 ###6.4.1
 ~~~
 SELECT zufluss.Name AS Zufluss, ziel.Name AS Ziel
