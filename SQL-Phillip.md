@@ -204,22 +204,22 @@ SELECT DISTINCT zufluss.Name AS Zufluss, ziel.Name AS Ziel, land.Name AS Land
 
 ## 4.2.2
 
-### 4.2.2.4
-a.
+### 4.2.2.7.4
+a. Welcher Benutzer hat ein Bild namens „bus.jpg“ abgespeichert?
 ~~~
 SELECT benutzer.Name, benutzer.Vorname, bild.PNR
 FROM benutzer JOIN bild ON benutzer.PNR = bild.PNR
 WHERE bild.Name LIKE 'bus.jpg'
 ~~~
 
-b.
+b. Welche Benutzerbilder hat Herr Dr. Klöbner schon gespeichert?
 ~~~
 SELECT benutzer.Name, bild.PNR, bild.Name
 FROM benutzer JOIN bild ON benutzer.PNR = bild.PNR
 WHERE benutzer.Name LIKE '%Klöbner%'
 ~~~
 
-c.
+c. Sortiere alle Landschaftsbilder nach dem Ort des Benutzers, der sie angelegt hat. 
 ~~~
 SELECT benutzer.Name, benutzer.Ort, bild.Kategorie
 FROM benutzer JOIN bild ON benutzer.PNR = bild.PNR
@@ -227,44 +227,170 @@ WHERE bild.Kategorie LIKE 'Landschaft'
 ORDER BY benutzer.Ort AND benutzer.Name
 ~~~
 
-### 4.2.2.5
-a.
+### 4.2.2.7.5
+a. Gib die (wenigen) Blogeinträge zusammen mit dem Benutzernamen aus.
 ~~~
 SELECT benutzer.Name, blog.Nachricht, blog.Erstellt AS Date
 FROM benutzer JOIN blog ON benutzer.PNR = blog.PNR
 ORDER BY blog.Erstellt DESC
 ~~~
 
-b.
+b. Welche Blogeinträge hat Herr Dr. Klöbner erstellt?
 ~~~
 SELECT benutzer.Name, blog.Nachricht, blog.Erstellt AS Date
 FROM benutzer JOIN blog ON benutzer.PNR = blog.PNR
 WHERE benutzer.Name LIKE '%Klöbner%'
 ~~~
 
-c.
+c. Mit den Blogeinträgen soll jeweils auch das Benutzerbild des Benutzers ausgegeben werden.
 ~~~
 SELECT benutzer.Name, blog.Nachricht, blog.Erstellt AS Date, bild.BildNr
 FROM benutzer JOIN blog ON benutzer.PNR = blog.PNR JOIN bild ON blog.PNR = bild.PNR
 ~~~
 
 ## 4.2.3
-### 4.2.3.1
+### 4.2.3.4.1 Welche Benutzer haben überhaupt bisher Blogeinträge verfasst?
 ~~~
 SELECT DISTINCT benutzer.Name
 FROM benutzer JOIN blog ON benutzer.PNR = blog.PNR
 ~~~
 
-### 4.2.3.2
+### 4.2.3.4.2 Wie viele Tage alt sind die jeweiligen Blogeinträge?
 ~~~
 SELECT blog.Erstellt, DATE(NOW()) AS Heute, 
 DATEDIFF(NOW(), blog.erstellt) AS Tage
 FROM blog
 ~~~
 
-### 4.2.3.3
+### 4.2.3.4.3 An welchen Wochentagen wurden überhaupt bisher Blogeinträge verfasst?
 ~~~
 SELECT blog.Erstellt, 
 DAYNAME(blog.Erstellt) AS Wochentag
 FROM blog
+~~~
+
+
+## 4.2.4
+### 4.2.4.3.1 Welchen Gruppen gehört Erwin Lindemann an?
+~~~
+SELECT benutzer.Name, benutzer.Vorname, gruppe.Name 
+  FROM benutzer JOIN mitglied ON benutzer.PNR = mitglied.PNR 
+JOIN gruppe ON mitglied.GNR = gruppe.GNR 
+WHERE benutzer.Name LIKE 'Lindemann'
+AND benutzer.Vorname LIKE 'Erwin'
+~~~
+
+### 4.2.4.3.2 Wer gehört alles der Gruppe "Schule ist auch Arbeit" an?
+~~~
+SELECT benutzer.Name, benutzer.Vorname, gruppe.Name 
+  FROM benutzer JOIN mitglied ON benutzer.PNR = mitglied.PNR 
+JOIN gruppe ON mitglied.GNR = gruppe.GNR 
+WHERE gruppe.Name LIKE 'Schule ist auch Arbeit'
+~~~
+
+### 4.2.4.3.3 Welche Benutzer sind der Gruppe „Mens sana in campari soda“ beigetreten und wann?
+~~~
+SELECT benutzer.Name, benutzer.Vorname, mitglied.Beitritt, gruppe.Name 
+  FROM benutzer JOIN mitglied ON benutzer.PNR = mitglied.PNR 
+JOIN gruppe ON mitglied.GNR = gruppe.GNR 
+WHERE gruppe.Name LIKE 'Mens sana in campari soda'
+ORDER BY mitglied.Beitritt
+~~~
+
+### 4.2.4.3.4 Die Mitglieder welcher Gruppen haben auch Autobilder gespeichert?
+~~~
+SELECT DISTINCT gruppe.Name
+FROM gruppe JOIN mitglied ON gruppe.GNR = mitglied.GNR
+JOIN benutzer ON mitglied.PNR = benutzer.PNR
+JOIN bild ON benutzer.PNR = bild.PNR
+WHERE bild.Kategorie LIKE 'Auto'
+~~~
+
+
+## 4.2.5
+## 4.2.5.3.1
+a. Wie viele Bilder sind pro Kategorie gespeichert?
+~~~
+SELECT bild.Kategorie, COUNT(bild.Kategorie)
+  FROM bild
+GROUP BY bild.Kategorie
+~~~
+b. Sortiere nach der Anzahl absteigend.
+~~~
+SELECT bild.Kategorie, COUNT(bild.Kategorie)
+  FROM bild
+GROUP BY bild.Kategorie
+ORDER BY COUNT(bild.Kategorie)
+~~~
+c. Gib nur die Kategorien mit mehr als 5 Bildern aus.
+~~~
+SELECT bild.Kategorie, COUNT(bild.Kategorie)
+  FROM bild
+GROUP BY bild.Kategorie
+HAVING COUNT(bild.Kategorie)>5
+~~~
+
+## 4.2.5.3.2
+a. Gib die Anzahl der Benutzer pro Ort aus und sortiere nach der Anzahl absteigend.
+~~~
+SELECT benutzer.Ort, COUNT(benutzer.Ort)
+FROM benutzer
+GROUP BY benutzer.ort
+ORDER BY COUNT(benutzer.Ort) DESC
+~~~
+b. Aus welchen Orten kommen mehr als 10 Benutzer?
+~~~
+SELECT benutzer.Ort, COUNT(benutzer.Ort)
+FROM benutzer
+GROUP BY benutzer.ort
+HAVING COUNT(benutzer.Ort)>10
+ORDER BY COUNT(benutzer.Ort) DESC
+~~~
+
+## 4.2.5.3.3 Gib pro Benutzer aus, wann der letzte Blogeintrag verfasst wurde
+~~~
+SELECT benutzer.Name, MAX(blog.Erstellt) AS letzer_Eintrag
+FROM benutzer JOIN blog ON benutzer.PNR = blog.PNR
+GROUP BY benutzer.Name
+~~~
+
+
+## 4.2.6
+## 4.2.6.6.1 Wen hat der Benutzer mit der E-Mail "lindemannerwin71@elgoog.com" geworben?
+~~~
+SELECT CONCAT(anwerber.Name,', ', anwerber.Vorname) AS Anwerber,
+ CONCAT(angeworben.Name, ', ', angeworben.Vorname) AS Angeworben
+FROM benutzer AS anwerber, benutzer AS angeworben
+WHERE angeworben.WerberPNR = anwerber.PNR
+AND anwerber.Email LIKE 'lindemannerwin71@elgoog.com'
+~~~
+
+## 4.2.6.6.2 Wer sind die Freunde von Siegmund Böhmer?
+~~~
+SELECT freund2.*
+  FROM benutzer, freund2
+ WHERE benutzer.Name = 'Böhmer' AND benutzer.Vorname = 'Siegmund'
+   AND benutzer.PNR = freund2.PNR1
+~~~
+
+## 4.2.6.6.3 Wie viele Freunde hat Norbert Hagedorn?
+~~~
+SELECT COUNT(*)
+  FROM benutzer, freund2
+ WHERE benutzer.Name = 'Hagedorn' AND benutzer.Vorname = 'Norbert'
+   AND benutzer.PNR = freund2.PNR1
+~~~
+
+## 4.2.6.6.4 Wie viele Benutzer hat Herr Paul Winkelmann letztendlich geworben
+~~~
+SELECT COUNT(hierarchie.KindPNR) AS Anzahl
+FROM hierarchie JOIN benutzer ON hierarchie.ElternPNR = benutzer.PNR
+WHERE benutzer.PNR = (SELECT PNR FROM benutzer WHERE Vorname LIKE 'Paul' AND Name LIKE 'Winkelmann')
+~~~
+Erweiterung: Gib auch die Anzahl der Benutzer in der jeweiligen Stufe an.
+~~~
+SELECT COUNT(hierarchie.KindPNR) AS Anzahl, hierarchie.Stufe
+FROM hierarchie JOIN benutzer ON hierarchie.ElternPNR = benutzer.PNR
+WHERE benutzer.PNR = (SELECT PNR FROM benutzer WHERE Vorname LIKE 'Paul' AND Name LIKE 'Winkelmann')
+GROUP BY hierarchie.Stufe
 ~~~
