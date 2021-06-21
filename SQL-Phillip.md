@@ -79,35 +79,41 @@ Es sollen die Sprachen der Erde erfasst werden. Für jedes Land wird dabei zugeo
 ## 4.1.5. Ergebnisse Zusammenfassen
 
 
-### 5.1.a
+##4.1.5.4 Übungen
+### 5.4.1.a Wie viele Orte sind insgesamt in der Datenbank?
+~~~
 SELECT Count(*)
 FROM ort
+~~~
 
-
-### 5.1.b
+### 5.4.1.b Wie viele Orte sind davon in Frankreich?
+~~~
 SELECT Count(*)
 FROM ort, land
 WHERE ort.LNR = land.LNR
 AND land.Name = 'Frankreich'
+~~~
 
-
-### 5.1.c
+### 5.4.1.c Was ist die durchschnittliche Einwohnerzahl der französischen Orte?
+~~~
 SELECT land.Name AS Land, AVG(ort.Einwohner) AS Einwohner_AVG
   FROM ort, land
 WHERE land.LNR = ort.LNR
 AND land.Name = 'Frankreich'
+~~~
 
-
-### 5.2
+### 5.4.2 In welchen Staaten liegen Millionenstädte
+~~~
 SELECT land.Name AS Land, Count(*) AS Anzahl
 FROM land, ort
 WHERE land.LNR = ort.LNR
 AND ort.Einwohner > 1000000
 GROUP BY land.Name
 ORDER BY Count(*) DESC
+~~~
 
-
-### 5.3
+### 5.4.3 Wie viele Einwohner haben die Länder eines Kontinents im Schnitt / minimal / maximal?
+~~~
 SELECT kontinent.Name AS Kontinent, 
 AVG(land.Einwohner) AS AVG_Einwohner,
 MIN(land.Einwohner) AS Min_Einwohner,
@@ -115,9 +121,10 @@ MAX(land.Einwohner) AS MAX_Einwohner
 FROM land, kontinent
 WHERE land.KNR = kontinent.KNR
 GROUP BY kontinent.Name
+~~~
 
-
--- 5.4
+### 5.4.4 Welche Orte liegen an mehr als einem Fluss?
+~~~
 SELECT land.Name AS Land, ort.Name AS Stadt, COUNT(*) AS Anzahl
   FROM land, ort, stadtfluss, fluss
   WHERE land.LNR = ort.LNR
@@ -126,30 +133,30 @@ SELECT land.Name AS Land, ort.Name AS Stadt, COUNT(*) AS Anzahl
 GROUP BY land.Name, ort.Name
 HAVING COUNT(*)>=2
 ORDER BY COUNT(*) DESC, land.Name
+~~~
 
 
--- 5.5
+### 5.4.5 Wie viele Flüsse fließen durch Deutschland 
+~~~
 SELECT COUNT(DISTINCT fluss.Name) AS Flüsse
 FROM land, ort, stadtfluss, fluss
 WHERE land.LNR = ort.LNR
 AND ort.ONR = stadtfluss.ONR
 AND fluss.FNR = stadtfluss.FNR
 AND land.Name = 'Deutschland'
+~~~
 
-
--- 5.6
+### 5.4.6 Summiere die Einwohner der Orte der asiatischen Länder pro Land.
+~~~
 SELECT land.Name, land.Einwohner, SUM(ort.Einwohner) AS Ortssumme
 FROM land, ort
 WHERE land.LNR = ort.LNR
 GROUP BY land.Name
 ORDER BY land.Einwohner DESC
-
-
-
-
-
 ~~~
--- 5.7
+
+### 5.4.7 Welche Orte in Frankreich liegen jeweils am weitesten im Norden, Osten, Süden und Westen?
+~~~
 SELECT ort.*
 FROM ort JOIN land on land.LNR = ort.LNR
 WHERE land.Name LIKE 'Frankreich'
@@ -170,3 +177,42 @@ WHERE land.Name LIKE 'Frankreich')
 OR ort.Breite= (SELECT MAX(ort.Breite) 
 FROM ort JOIN land ON land.LNR = ort.LNR
 WHERE ort.LNR LIKE 'F'))
+~~~
+
+
+##4.1.6.4 Übungen
+###6.4.1
+~~~
+SELECT zufluss.Name AS Zufluss, ziel.Name AS Ziel
+  FROM fluss AS ziel, fluss AS zufluss
+ WHERE zufluss.ZielFNR = ziel.FNR
+   AND zufluss.Name = 'Amper'
+~~~
+
+###6.4.3
+~~~
+SELECT DISTINCT zufluss.Name AS Zufluss, ziel.Name AS Ziel, land.Name AS Land
+  FROM fluss AS ziel, fluss AS zufluss JOIN stadtfluss ON zufluss.FNR = stadtfluss.FNR JOIN ort ON stadtfluss.ONR = ort.ONR JOIN land ON ort.LNR = land.LNR
+ WHERE zufluss.ZielFNR = ziel.FNR
+   AND ziel.Name = 'Donau'
+   AND land.Name LIKE 'Österreich'
+~~~
+
+
+#4.2
+##4.2.2
+###4.2.2.1
+~~~
+~~~
+###4.2.2.2
+~~~
+~~~
+###4.2.2.3
+~~~
+~~~
+###4.2.2.4
+~~~
+~~~
+###4.2.2.5
+~~~
+~~~
