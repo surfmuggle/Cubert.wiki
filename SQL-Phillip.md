@@ -247,3 +247,24 @@ c.
 SELECT benutzer.Name, blog.Nachricht, blog.Erstellt AS Date, bild.BildNr
 FROM benutzer JOIN blog ON benutzer.PNR = blog.PNR JOIN bild ON blog.PNR = bild.PNR
 ~~~
+
+## 4.2.3
+### 4.2.3.1
+~~~
+SELECT DISTINCT benutzer.Name
+FROM benutzer JOIN blog ON benutzer.PNR = blog.PNR
+~~~
+
+### 4.2.3.2
+~~~
+SELECT blog.Erstellt, DATE(NOW()) AS Heute, 
+DATEDIFF(NOW(), blog.erstellt) AS Tage
+FROM blog
+~~~
+
+### 4.2.3.3
+~~~
+SELECT blog.Erstellt, 
+DAYNAME(blog.Erstellt) AS Wochentag
+FROM blog
+~~~
