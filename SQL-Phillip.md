@@ -394,3 +394,39 @@ FROM hierarchie JOIN benutzer ON hierarchie.ElternPNR = benutzer.PNR
 WHERE benutzer.PNR = (SELECT PNR FROM benutzer WHERE Vorname LIKE 'Paul' AND Name LIKE 'Winkelmann')
 GROUP BY hierarchie.Stufe
 ~~~
+
+
+## 4.2.7
+## 4.2.7.3.1
+~~~
+SELECT Name, InitiatorPNR
+FROM gruppe 
+WHERE InitiatorPNR IS NULL
+~~~
+
+## 4.2.7.3.2
+~~~
+SELECT Name, InitiatorPNR
+FROM gruppe 
+WHERE InitiatorPNR IS NOT NULL
+~~~
+
+## 4.2.7.3.3
+~~~
+SELECT CONCAT(benutzer.Name, ', ', benutzer.Vorname), gruppe.Name
+FROM benutzer LEFT JOIN gruppe ON benutzer.PNR = gruppe.InitiatorPNR
+ORDER BY benutzer.Name
+~~~
+
+## 4.2.7.3.4
+~~~
+SELECT CONCAT(benutzer.Name, ', ', benutzer.Vorname) AS Benutzer, COUNT(gruppe.GNR) AS Erstellte_Gruppen
+FROM benutzer LEFT JOIN gruppe ON benutzer.PNR = gruppe.InitiatorPNR
+GROUP BY benutzer.Name
+ORDER BY benutzer.Name
+~~~
+
+## 4.2.7.3.5
+~~~
+
+~~~
