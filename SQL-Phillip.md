@@ -428,5 +428,7 @@ ORDER BY benutzer.Name
 
 ## 4.2.7.3.5
 ~~~
-
+SELECT gruppe.Name
+FROM gruppe LEFT OUTER JOIN mitglied on gruppe.InitiatorPNR = mitglied.PNR
+WHERE mitglied.PNR IS NULL
 ~~~
