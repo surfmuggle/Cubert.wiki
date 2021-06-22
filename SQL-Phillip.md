@@ -1,7 +1,6 @@
 
 ### 4.1.3.4  Verbessern der Ausgabe - [Übungen](https://www.inf-schule.de/information/datenbanksysteme/terra/ausgabeverbessern/uebungen)
 
-
 Aufgabe 1
 ~~~
 SELECT ort.Name AS Ortsname, ort.Breite AS Breitengrad, land.Name AS Landesname
