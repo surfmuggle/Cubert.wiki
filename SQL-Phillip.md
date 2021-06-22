@@ -397,28 +397,28 @@ GROUP BY hierarchie.Stufe
 
 
 ## 4.2.7
-### 4.2.7.3.1
+### 4.2.7.3.1 Welche Gruppen haben keinen Initiator?
 ~~~
 SELECT Name, InitiatorPNR
 FROM gruppe 
 WHERE InitiatorPNR IS NULL
 ~~~
 
-### 4.2.7.3.2
+### 4.2.7.3.2 Gib alle Gruppen mit ihrem Initiator (sofern vorhanden) aus (Gruppenname, Benutzername)!
 ~~~
 SELECT Name, InitiatorPNR
 FROM gruppe 
 WHERE InitiatorPNR IS NOT NULL
 ~~~
 
-### 4.2.7.3.3
+### 4.2.7.3.3 Gib alle Benutzer aus sowie (sofern vorhanden) die Gruppen, die sie angelegt haben
 ~~~
 SELECT CONCAT(benutzer.Name, ', ', benutzer.Vorname), gruppe.Name
 FROM benutzer LEFT JOIN gruppe ON benutzer.PNR = gruppe.InitiatorPNR
 ORDER BY benutzer.Name
 ~~~
 
-### 4.2.7.3.4
+### 4.2.7.3.4 Gib alle Benutzer aus sowie die Anzahl der Gruppen, die sie angelegt haben.
 ~~~
 SELECT CONCAT(benutzer.Name, ', ', benutzer.Vorname) AS Benutzer, COUNT(gruppe.GNR) AS Erstellte_Gruppen
 FROM benutzer LEFT JOIN gruppe ON benutzer.PNR = gruppe.InitiatorPNR
@@ -426,7 +426,7 @@ GROUP BY benutzer.Name
 ORDER BY benutzer.Name
 ~~~
 
-### 4.2.7.3.5
+### 4.2.7.3.5 In welchen Gruppen ist der Initiator inzwischen nicht mehr Mitglied?
 ~~~
 SELECT gruppe.Name
 FROM gruppe LEFT OUTER JOIN mitglied on gruppe.InitiatorPNR = mitglied.PNR
