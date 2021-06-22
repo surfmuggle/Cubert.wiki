@@ -308,7 +308,7 @@ WHERE bild.Kategorie LIKE 'Auto'
 
 
 ## 4.2.5
-## 4.2.5.3.1
+### 4.2.5.3.1
 a. Wie viele Bilder sind pro Kategorie gespeichert?
 ~~~
 SELECT bild.Kategorie, COUNT(bild.Kategorie)
@@ -330,7 +330,7 @@ GROUP BY bild.Kategorie
 HAVING COUNT(bild.Kategorie)>5
 ~~~
 
-## 4.2.5.3.2
+### 4.2.5.3.2
 a. Gib die Anzahl der Benutzer pro Ort aus und sortiere nach der Anzahl absteigend.
 ~~~
 SELECT benutzer.Ort, COUNT(benutzer.Ort)
@@ -347,7 +347,7 @@ HAVING COUNT(benutzer.Ort)>10
 ORDER BY COUNT(benutzer.Ort) DESC
 ~~~
 
-## 4.2.5.3.3 Gib pro Benutzer aus, wann der letzte Blogeintrag verfasst wurde
+### 4.2.5.3.3 Gib pro Benutzer aus, wann der letzte Blogeintrag verfasst wurde
 ~~~
 SELECT benutzer.Name, MAX(blog.Erstellt) AS letzer_Eintrag
 FROM benutzer JOIN blog ON benutzer.PNR = blog.PNR
@@ -356,7 +356,7 @@ GROUP BY benutzer.Name
 
 
 ## 4.2.6
-## 4.2.6.6.1 Wen hat der Benutzer mit der E-Mail "lindemannerwin71@elgoog.com" geworben?
+### 4.2.6.6.1 Wen hat der Benutzer mit der E-Mail "lindemannerwin71@elgoog.com" geworben?
 ~~~
 SELECT CONCAT(anwerber.Name,', ', anwerber.Vorname) AS Anwerber,
  CONCAT(angeworben.Name, ', ', angeworben.Vorname) AS Angeworben
@@ -365,7 +365,7 @@ WHERE angeworben.WerberPNR = anwerber.PNR
 AND anwerber.Email LIKE 'lindemannerwin71@elgoog.com'
 ~~~
 
-## 4.2.6.6.2 Wer sind die Freunde von Siegmund Böhmer?
+### 4.2.6.6.2 Wer sind die Freunde von Siegmund Böhmer?
 ~~~
 SELECT freund2.*
   FROM benutzer, freund2
@@ -373,7 +373,7 @@ SELECT freund2.*
    AND benutzer.PNR = freund2.PNR1
 ~~~
 
-## 4.2.6.6.3 Wie viele Freunde hat Norbert Hagedorn?
+### 4.2.6.6.3 Wie viele Freunde hat Norbert Hagedorn?
 ~~~
 SELECT COUNT(*)
   FROM benutzer, freund2
@@ -381,7 +381,7 @@ SELECT COUNT(*)
    AND benutzer.PNR = freund2.PNR1
 ~~~
 
-## 4.2.6.6.4 Wie viele Benutzer hat Herr Paul Winkelmann letztendlich geworben
+### 4.2.6.6.4 Wie viele Benutzer hat Herr Paul Winkelmann letztendlich geworben
 ~~~
 SELECT COUNT(hierarchie.KindPNR) AS Anzahl
 FROM hierarchie JOIN benutzer ON hierarchie.ElternPNR = benutzer.PNR
@@ -397,28 +397,28 @@ GROUP BY hierarchie.Stufe
 
 
 ## 4.2.7
-## 4.2.7.3.1
+### 4.2.7.3.1
 ~~~
 SELECT Name, InitiatorPNR
 FROM gruppe 
 WHERE InitiatorPNR IS NULL
 ~~~
 
-## 4.2.7.3.2
+### 4.2.7.3.2
 ~~~
 SELECT Name, InitiatorPNR
 FROM gruppe 
 WHERE InitiatorPNR IS NOT NULL
 ~~~
 
-## 4.2.7.3.3
+### 4.2.7.3.3
 ~~~
 SELECT CONCAT(benutzer.Name, ', ', benutzer.Vorname), gruppe.Name
 FROM benutzer LEFT JOIN gruppe ON benutzer.PNR = gruppe.InitiatorPNR
 ORDER BY benutzer.Name
 ~~~
 
-## 4.2.7.3.4
+### 4.2.7.3.4
 ~~~
 SELECT CONCAT(benutzer.Name, ', ', benutzer.Vorname) AS Benutzer, COUNT(gruppe.GNR) AS Erstellte_Gruppen
 FROM benutzer LEFT JOIN gruppe ON benutzer.PNR = gruppe.InitiatorPNR
@@ -426,7 +426,7 @@ GROUP BY benutzer.Name
 ORDER BY benutzer.Name
 ~~~
 
-## 4.2.7.3.5
+### 4.2.7.3.5
 ~~~
 SELECT gruppe.Name
 FROM gruppe LEFT OUTER JOIN mitglied on gruppe.InitiatorPNR = mitglied.PNR
