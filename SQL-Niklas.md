@@ -111,3 +111,8 @@ Nr. 9: SELECT Name, Vorname, GebDat FROM benutzer WHERE GebDat < '1980-1-1'
 * Nr. 2: `SELECT freund.* FROM benutzer, freund WHERE benutzer.Name like 'Böhmer' AND benutzer.Vorname like 'Siegmund' AND (benutzer.PNR=freund.PNR1 OR benutzer.PNR=freund.PNR2)` ;freund2 view: `SELECT freund2.* FROM freund2, benutzer WHERE benutzer.Name='Böhmer' AND benutzer.Vorname='Siegmund' AND benutzer.PNR=freund2.PNR1`
 * Nr. 3: `SELECT COUNT(*) AS AnzahlFreunde FROM benutzer, freund WHERE benutzer.Name like 'Hagedorn' AND benutzer.Vorname like 'Norbert' AND (benutzer.PNR=freund.PNR1 OR benutzer.PNR=freund.PNR2)` ;freund2 view: `SELECT COUNT(*) AS AnzahlFreunde FROM freund2, benutzer WHERE benutzer.Name='Hagedorn' AND benutzer.Vorname='Norbert' AND benutzer.PNR=freund2.PNR1 `
 * Nr. 4: `SELECT COUNT(*) AS AnzahlWerber FROM benutzer, hierarchie WHERE benutzer.PNR=hierarchie.ElternPNR AND benutzer.Name='Winkelmann' AND benutzer.Vorname='Paul'`
+
+## Soziales Netzwerk - Fehlende JOIN-Partner
+### Soziales Netzwerk - Fehlende JOIN-Partner, Übungen
+* Nr. 1+2: `SELECT gruppe.Name, CONCAT(benutzer.Vorname,' ',benutzer.Name) AS Initiator FROM gruppe LEFT OUTER JOIN benutzer ON benutzer.PNR=gruppe.InitiatorPNR`
+* Nr. 3: `SELECT gruppe.Name, CONCAT(benutzer.Name,', ',benutzer.Vorname) AS Nutzer FROM benutzer LEFT OUTER JOIN gruppe ON benutzer.PNR=gruppe.InitiatorPNR ORDER BY Nutzer ASC`
