@@ -242,4 +242,39 @@ A8 SELECT Name FROM gruppe WHERE Name like '%FCK%' ORDER BY Name DESC;
 
 A9 SELECT Name, Vorname, GebDat FROM benutzer WHERE GebDat < '1980-1-1';
 
+4.2.2.7
+
+A4
+a.)
+SELECT benutzer.Name, benutzer.Vorname, bild.PNR
+FROM benutzer JOIN bild ON benutzer.PNR = bild.PNR
+WHERE bild.Name LIKE 'bus.jpg' 
+
+b.)
+SELECT benutzer.Name, bild.PNR, bild.Name
+FROM benutzer JOIN bild ON benutzer.PNR = bild.PNR
+WHERE benutzer.Name LIKE '%Klöbner%'
+
+c.)SELECT benutzer.Name, benutzer.Ort, bild.Kategorie
+FROM benutzer JOIN bild ON benutzer.PNR = bild.PNR
+WHERE bild.Kategorie LIKE 'Landschaft'
+ORDER BY benutzer.Ort AND benutzer.Name
+
+4.2.2.7
+
+A5
+a.)
+SELECT benutzer.Name, blog.Nachricht, blog.Erstellt AS Date
+FROM benutzer JOIN blog ON benutzer.PNR = blog.PNR
+ORDER BY blog.Erstellt DESC
+
+b.)
+SELECT benutzer.Name, blog.Nachricht, blog.Erstellt AS Date
+FROM benutzer JOIN blog ON benutzer.PNR = blog.PNR
+WHERE benutzer.Name LIKE '%Klöbner%'
+
+c.)
+SELECT benutzer.Name, blog.Nachricht, blog.Erstellt AS Date, bild.BildNr
+FROM benutzer JOIN blog ON benutzer.PNR = blog.PNR JOIN bild ON blog.PNR = bild.PNR
+
 
