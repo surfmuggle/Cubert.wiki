@@ -266,15 +266,56 @@ A5
 a.)
 SELECT benutzer.Name, blog.Nachricht, blog.Erstellt AS Date
 FROM benutzer JOIN blog ON benutzer.PNR = blog.PNR
-ORDER BY blog.Erstellt DESC
+ORDER BY blog.Erstellt DESC;
 
 b.)
 SELECT benutzer.Name, blog.Nachricht, blog.Erstellt AS Date
 FROM benutzer JOIN blog ON benutzer.PNR = blog.PNR
-WHERE benutzer.Name LIKE '%Klöbner%'
+WHERE benutzer.Name LIKE '%Klöbner%';
 
 c.)
 SELECT benutzer.Name, blog.Nachricht, blog.Erstellt AS Date, bild.BildNr
-FROM benutzer JOIN blog ON benutzer.PNR = blog.PNR JOIN bild ON blog.PNR = bild.PNR
+FROM benutzer JOIN blog ON benutzer.PNR = blog.PNR JOIN bild ON blog.PNR = bild.PNR;
 
 
+4.2.3.4
+
+A1
+
+SELECT DISTINCT benutzer.Name
+FROM benutzer JOIN blog ON benutzer.PNR = blog.PNR;
+
+A2
+
+SELECT blog.Erstellt, DATE(NOW()) AS Heute, 
+DATEDIFF(NOW(), blog.erstellt) AS Tage
+FROM blog;
+
+A3
+
+SELECT blog.Erstellt, 
+DAYNAME(blog.Erstellt) AS Wochentag
+FROM blog;
+
+4.2.4.3
+
+A1
+
+SELECT benutzer.Name, benutzer.Vorname, gruppe.Name FROM benutzer JOIN mitglied ON benutzer.PNR = mitglied.PNR 
+JOIN gruppe ON mitglied.GNR = gruppe.GNR WHERE benutzer.Name LIKE 'Lindemann' AND benutzer.Vorname LIKE 'Erwin';
+
+A2
+
+SELECT benutzer.Name, benutzer.Vorname, gruppe.Name FROM benutzer JOIN mitglied ON benutzer.PNR = mitglied.PNR 
+JOIN gruppe ON mitglied.GNR = gruppe.GNR WHERE gruppe.Name LIKE 'Schule ist auch Arbeit';
+
+A3
+
+SELECT benutzer.Name, benutzer.Vorname, mitglied.Beitritt, gruppe.Name FROM benutzer JOIN mitglied ON benutzer.PNR = mitglied.PNR 
+JOIN gruppe ON mitglied.GNR = gruppe.GNR WHERE gruppe.Name LIKE 'Mens sana in campari soda' ORDER BY mitglied.Beitritt;
+
+A4
+
+SELECT DISTINCT gruppe.NameFROM gruppe JOIN mitglied ON gruppe.GNR = mitglied.GNR
+JOIN benutzer ON mitglied.PNR = benutzer.PNRJOIN bild ON benutzer.PNR = bild.PNR
+WHERE bild.Kategorie LIKE 'Auto';
