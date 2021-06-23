@@ -176,3 +176,36 @@ Aufgabe 8
 Aufgabe 9
 `SELECT Name, Vorname, GebDat FROM benutzer WHERE GebDat < '1980-1-1'`
 
+
+### 4.2.2.3: Datenbank für Soz. Netzwerk (gbuch) / Verknüpfen von Daten / [Einstieg - Daten zuordnen](https://www.inf-schule.de/information/datenbanksysteme/gbuch/datenverknuepfen/einstieg_daten_zuordnen)
+
+Aufgabe 1
+SELECT * FROM benutzer WHERE Name like 'Lindemann' AND WHERE Ort like 'Bingen am Rhein'
+
+Aufgabe 2
+
+ SELECT * FROM bild WHERE Nutzer like '%Bülow'
+* Es wurden mehrere treffer erziehlt mit dem Nachnamen Bülow
+
+
+### Aufgabe 3 
+`SELECT * FROM benutzer, bild `
+cross join
+
+### Aufgabe 4
+`SELECT * FROM benutzer WHERE PNR=PNR `
+Hierbei liegt ein Identifizierungsproblem vor
+
+### a
+` SELECT * FROM benutzer, bild WHERE benutzer.PNR=bild.PNR AND bild.Name like 'bus.jpg' `
+### b
+` SELECT * FROM benutzer, bild WHERE benutzer.PNR=bild.PNR AND benutzer.Name like 'Klöbner' `
+### c
+ `SELECT benutzer.Ort, bild.Name FROM benutzer, bild WHERE benutzer.PNR=bild.PNR ORDER BY benutzer.Ort`
+### a
+` SELECT benutzer.Name, blog.Nachricht FROM benutzer, blog WHERE benutzer.PNR=blog.PNR ORDER BY blog.Erstellt DESC`
+### b
+` SELECT benutzer.Name, blog.Nachricht FROM benutzer, blog WHERE benutzer.PNR=blog.PNR AND benutzer.Name like 'Klöbner' ORDER BY blog.Erstellt DESC`
+### c
+` SELECT benutzer.Name, blog.Nachricht, bild.Name, blog.Erstellt FROM benutzer, blog, bild WHERE benutzer.PNR=blog.PNR AND blog.Erstellt > '2013-4-1' ORDER BY blog.Erstellt DESC;`
+
