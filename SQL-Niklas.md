@@ -13,20 +13,20 @@ SELECT Name FROM ort WHERE Name like '%Arm%' OR '%Bein%'`
 * Nr. 7: SELECT Name FROM ort WHERE Laenge < 7.7689 AND Land like 'Deutschland'
 * Nr. 8: SELECT Name FROM land WHERE Kontinent like 'Asien' OR 'Australien'
 Verknüpfung von Daten:
-Nr. 4: SELECT land.Name, land.Einwohner, kontinent.Name
+* Nr. 4: `SELECT land.Name, land.Einwohner, kontinent.Name
 	FROM land, kontinent
 	WHERE kontinent.Name like 'Asien'
-	ORDER BY land.Einwohner DESC
-	SELECT land.Name, land.Flaeche FROM land WHERE land.Flaeche > 300000
-Nr. 5a: SELECT ort.Name, land.Name, ort.Einwohner FROM ort JOIN land ON ort.LNR=land.LNR WHERE ort.Einwohner > 10000000 ORDER BY ort.Einwohner DESC
-Nr. 5b: SELECT ort.Name FROM ort WHERE ort.Einwohner > 1000000
-Nr. 5c: SELECT ort.Name, ort.Einwohner, land.Name, kontinent.Name
+	ORDER BY land.Einwohner DESC`
+	`SELECT land.Name, land.Flaeche FROM land WHERE land.Flaeche > 300000`
+* Nr. 5a: `SELECT ort.Name, land.Name, ort.Einwohner FROM ort JOIN land ON ort.LNR=land.LNR WHERE ort.Einwohner > 10000000 ORDER BY ort.Einwohner DESC`
+* Nr. 5b: `SELECT ort.Name FROM ort WHERE ort.Einwohner > 1000000`
+* Nr. 5c: `SELECT ort.Name, ort.Einwohner, land.Name, kontinent.Name
 	FROM ort JOIN land ON ort.LNR=land.LNR
 	JOIN kontinent ON land.KNR=kontinent.KNR
 	WHERE ort.Einwohner>=1000000
 	AND kontinent.Name like 'Europa'
-	ORDER BY ort.Einwohner DESC
-Nr. 5d: SELECT ort.Name, ort.Einwohner, land.Name, kontinent.Name
+	ORDER BY ort.Einwohner DESC`
+* Nr. 5d: `SELECT ort.Name, ort.Einwohner, land.Name, kontinent.Name
 	FROM ort JOIN land ON ort.LNR=land.LNR
 	JOIN kontinent ON land.KNR=kontinent.KNR
 	WHERE ort.Einwohner>=1000000
@@ -37,11 +37,11 @@ Nr. 5d: SELECT ort.Name, ort.Einwohner, land.Name, kontinent.Name
 	WHERE ort.Einwohner>1000000;
 	AND land.Einwohner<10
 	SELECT ort.Name, land.Name
-	FROM land JOIN ort ON land.HauptONR=ort.ONR
-Soziales Netzwerk - Relationale Datenbanken
-Nr. 2a: SELECT * FROM benutzer WHERE Ort like 'Speyer'
-Nr. 2b: SELECT Name, GebDat FROM benutzer WHERE Ort like 'Mainz'
-Soziales Netzwerk - Relationale Datenbanken, Übungen
+	FROM land JOIN ort ON land.HauptONR=ort.ONR`
+### Soziales Netzwerk - Relationale Datenbanken
+* Nr. 2a: `SELECT * FROM benutzer WHERE Ort like 'Speyer'`
+* Nr. 2b: `SELECT Name, GebDat FROM benutzer WHERE Ort like 'Mainz'`
+### Soziales Netzwerk - Relationale Datenbanken, Übungen
 Nr. 3: SELECT Name, Vorname, GebDat FROM benutzer ORDER BY GebDat DESC
 Nr. 4: SELECT Name, Email FROM benutzer WHERE Ort like 'Pirmasens'
 Nr. 5: SELECT Nutzer, Name FROM bild WHERE Name like 'bus.jpg'
@@ -116,3 +116,15 @@ Nr. 9: SELECT Name, Vorname, GebDat FROM benutzer WHERE GebDat < '1980-1-1'
 ### Soziales Netzwerk - Fehlende JOIN-Partner, Übungen
 * Nr. 1+2: `SELECT gruppe.Name, CONCAT(benutzer.Vorname,' ',benutzer.Name) AS Initiator FROM gruppe LEFT OUTER JOIN benutzer ON benutzer.PNR=gruppe.InitiatorPNR`
 * Nr. 3: `SELECT gruppe.Name, CONCAT(benutzer.Name,', ',benutzer.Vorname) AS Nutzer FROM benutzer LEFT OUTER JOIN gruppe ON benutzer.PNR=gruppe.InitiatorPNR ORDER BY Nutzer ASC`
+
+## Daten-Detektive
+### Daten-Detektive, Einstieg Melderegister
+* Nr. 1: `SELECT * FROM person WHERE Vorname='Emma'`
+* Nr. 2: `SELECT * FROM haushalt WHERE Ort='Mainz'`
+* Nr. 3: `SELECT * FROM person, haushalt WHERE person.HNR=haushalt.HNR AND haushalt.Ort='Mainz' ORDER BY person.Name ASC`
+* Nr. 4: `SELECT haushalt.Ort, COUNT(*) AS Anzahl FROM haushalt GROUP BY haushalt.Ort`
+* Nr. 5: `SELECT haushalt.Ort, COUNT(person.PNR) AS Anzahl FROM haushalt, person GROUP BY haushalt.Ort`
+
+### Daten-Detektive, Zahlungsdaten
+* Nr. 1: `SELECT * FROM artikel WHERE Naehrwert>1000`
+* Nr. 2: `SELECT * FROM artikel WHERE LEFT(EAN,3)>='400' AND LEFT(EAN,3)<'440'`
