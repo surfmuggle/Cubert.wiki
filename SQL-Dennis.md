@@ -279,7 +279,7 @@ FROM benutzer JOIN blog ON benutzer.PNR = blog.PNR JOIN bild ON blog.PNR = bild.
 
 
 4.2.3.4
-
+https://www.inf-schule.de/information/datenbanksysteme/gbuch/ausgabeverbessern/uebungen
 A1
 
 SELECT DISTINCT benutzer.Name
