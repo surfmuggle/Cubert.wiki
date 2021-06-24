@@ -128,3 +128,10 @@ Nr. 9: SELECT Name, Vorname, GebDat FROM benutzer WHERE GebDat < '1980-1-1'
 ### Daten-Detektive, Zahlungsdaten
 * Nr. 1: `SELECT * FROM artikel WHERE Naehrwert>1000`
 * Nr. 2: `SELECT * FROM artikel WHERE LEFT(EAN,3)>='400' AND LEFT(EAN,3)<'440'`
+* Nr. 3: `SELECT DISTINCT karte.ZNR FROM karte, kauf WHERE karte.ZNR=kauf.ZNR AND kauf.Tag<=4 AND kauf.Monat=4 AND kauf.Jahr=2021`
+* Nr. 4: `SELECT DISTINCT karte.ZNR, karte.Vorname, karte.Familienname FROM karte, kauf WHERE karte.ZNR=kauf.ZNR AND kauf.Tag<=4 AND kauf.Monat=4 AND kauf.Jahr=2021`
+* Nr. 5: `SELECT DISTINCT artikel.Name FROM karte, kauf, belegzeile, artikel WHERE karte.ZNR=kauf.ZNR AND kauf.KAUFNR=belegzeile.KAUFNR AND belegzeile.EAN=artikel.EAN AND karte.Familienname='Christ' AND karte.Vorname='Gernot' AND kauf.Monat=4 AND kauf.Jahr=2021`
+* Nr. 6: `SELECT artikel.Name, COUNT(*) AS Anzahl FROM karte, kauf, belegzeile, artikel WHERE karte.ZNR=kauf.ZNR AND kauf.KAUFNR=belegzeile.KAUFNR AND belegzeile.EAN=artikel.EAN AND karte.Familienname='Christ' AND karte.Vorname='Gernot' AND kauf.Monat=4 AND kauf.Jahr=2021 GROUP BY artikel.Name`
+
+### Daten-Detektive, Marketinganalyse
+* Nr. 1: `SELECT artikel.Name, kauf.Monat, kauf.Jahr, COUNT(*) AS Anzahl FROM kauf, belegzeile, artikel WHERE kauf.KAUFNR=belegzeile.KAUFNR AND belegzeile.EAN=artikel.EAN AND Partner = 'CDK-Markt' AND kauf.jahr=2020 AND belegzeile.EAN='4000417026002' GROUP BY kauf.Monat`
