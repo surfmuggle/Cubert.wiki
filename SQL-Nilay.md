@@ -209,3 +209,21 @@ Hierbei liegt ein Identifizierungsproblem vor
 ### c
 ` SELECT benutzer.Name, blog.Nachricht, bild.Name, blog.Erstellt FROM benutzer, blog, bild WHERE benutzer.PNR=blog.PNR AND blog.Erstellt > '2013-4-1' ORDER BY blog.Erstellt DESC;`
 
+
+### Verbessern der Ausgaben
+
+Aufgabe 1
+`SELECT CONCAT(benutzer.Name,', ',benutzer.Vorname) AS Name FROM benutzer, blog WHERE benutzer.PNR=blog.PNR ORDER BY Name`
+
+Aufgabe 2
+`SELECT benutzer.Name, DATEDIFF(NOW(),blog.Erstellt) AS Tage FROM benutzer, blog WHERE benutzer.PNR=blog.PNR ORDER BY Tage DESC`
+
+Aufgabe 3
+`SELECT benutzer.Name, DAYNAME(blog.Erstellt) AS Wochentag FROM benutzer, blog WHERE benutzer.PNR=blog.PNR ORDER BY Wochentag DESC`
+
+
+Beziehungstabellen
+4.2.4.3
+Aufgabe 1
+
+SELECT benutzer.Name, benutzer.Vorname, gruppe.Name FROM benutzer JOIN mitglied ON benutzer.PNR = mitglied.PNR JOIN gruppe ON mitglied.GNR = gruppe.GNR WHERE benutzer.Name LIKE 'Lindemann' AND benutzer.Vorname LIKE 'Erwin';
