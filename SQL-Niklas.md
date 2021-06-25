@@ -92,6 +92,8 @@ Nr. 9: SELECT Name, Vorname, GebDat FROM benutzer WHERE GebDat < '1980-1-1'
 * Nr. 3: `SELECT gruppe.Name, CONCAT(benutzer.Vorname,' ',benutzer.Name) AS Name, mitglied.Beitritt FROM benutzer, gruppe, mitglied WHERE benutzer.PNR=mitglied.PNR AND mitglied.GNR=gruppe.GNR AND gruppe.Name like 'Mens sana in campari soda' ORDER BY mitglied.Beitritt ASC`
 * Nr. 4: `SELECT gruppe.Name, bild.Kategorie FROM benutzer, bild, mitglied, gruppe WHERE benutzer.PNR=bild.PNR AND benutzer.PNR=mitglied.PNR AND mitglied.GNR=gruppe.GNR AND bild.Kategorie like 'Auto'`
 
+* zu 4.1.6.4: `SELECT des.Name FROM land AS org, land AS des, nachbarland WHERE org.LNR=nachbarland.LNR1 AND nachbarland.LNR2=des.LNR OR org.LNR=nachbarland.LNR2 AND nachbarland.LNR1=des.LNR AND org.Name='Deutschland'`
+
 ## Soziales Netzwerk - Ergebnisse zusammenfassen
 ### Soziales Netzwerk - Ergebnisse zusammenfassen, Einstieg
 * Nr. 1: `SELECT COUNT(*) As Anzahl FROM benutzer WHERE GebDat < '1971-1-1'`
