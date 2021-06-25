@@ -210,7 +210,7 @@ Hierbei liegt ein Identifizierungsproblem vor
 ` SELECT benutzer.Name, blog.Nachricht, bild.Name, blog.Erstellt FROM benutzer, blog, bild WHERE benutzer.PNR=blog.PNR AND blog.Erstellt > '2013-4-1' ORDER BY blog.Erstellt DESC;`
 
 
-### Verbessern der Ausgaben
+###  Verbessern der Ausgaben
 
 Aufgabe 1
 `SELECT CONCAT(benutzer.Name,', ',benutzer.Vorname) AS Name FROM benutzer, blog WHERE benutzer.PNR=blog.PNR ORDER BY Name`
@@ -222,8 +222,8 @@ Aufgabe 3
 `SELECT benutzer.Name, DAYNAME(blog.Erstellt) AS Wochentag FROM benutzer, blog WHERE benutzer.PNR=blog.PNR ORDER BY Wochentag DESC`
 
 
-Beziehungstabellen
-4.2.4.3
+
+### 4.2.4.3 Beziehungstabellen
 Aufgabe 1
 
 SELECT benutzer.Name, benutzer.Vorname, gruppe.Name FROM benutzer JOIN mitglied ON benutzer.PNR = mitglied.PNR JOIN gruppe ON mitglied.GNR = gruppe.GNR WHERE benutzer.Name LIKE 'Lindemann' AND benutzer.Vorname LIKE 'Erwin';
@@ -240,27 +240,22 @@ Aufgabe 4
 
 `SELECT gruppe.Name, bild.Kategorie FROM benutzer, bild, mitglied, gruppe WHERE benutzer.PNR=bild.PNR AND benutzer.PNR=mitglied.PNR AND mitglied.GNR=gruppe.GNR AND bild.Kategorie like 'Auto'`
 
-4.2.5.3
+### 4.2.5.3 Ergebnisse Zusammenfassen
 
-Aufgabe 1
-
-a : `SELECT bild.Kategorie, COUNT(*) As Anzahl FROM benutzer, bild WHERE benutzer.PNR=bild.PNR GROUP BY bild.Kategorie`
-
-b :` SELECT bild.Kategorie, COUNT(*) As Anzahl FROM benutzer, bild WHERE benutzer.PNR=bild.PNR GROUP BY bild.Kategorie ORDER BY Anzahl DESC`
-
-c : `SELECT bild.Kategorie, COUNT(*) As Anzahl FROM benutzer, bild WHERE benutzer.PNR=bild.PNR GROUP BY bild.Kategorie HAVING Anzahl > 5 ORDER BY Anzahl DESC`
+Aufgabe 1 
+ * a : `SELECT bild.Kategorie, COUNT(*) As Anzahl FROM benutzer, bild WHERE benutzer.PNR=bild.PNR GROUP BY bild.Kategorie`
+ * b :` SELECT bild.Kategorie, COUNT(*) As Anzahl FROM benutzer, bild WHERE benutzer.PNR=bild.PNR GROUP BY bild.Kategorie ORDER BY Anzahl DESC`
+ * c : `SELECT bild.Kategorie, COUNT(*) As Anzahl FROM benutzer, bild WHERE benutzer.PNR=bild.PNR GROUP BY bild.Kategorie HAVING Anzahl > 5 ORDER BY Anzahl DESC`
 
 
 Aufgabe 2
 
-a : `SELECT benutzer.Ort, COUNT(*) AS Anzahl FROM benutzer GROUP BY benutzer.Ort ORDER BY Anzahl DESC`
-
-b : `SELECT benutzer.Ort, COUNT(*) AS Anzahl FROM benutzer GROUP BY benutzer.Ort HAVING Anzahl > 10 ORDER BY Anzahl DESC`
-
+ * a : `SELECT benutzer.Ort, COUNT(*) AS Anzahl FROM benutzer GROUP BY benutzer.Ort ORDER BY Anzahl DESC`
+ * b : `SELECT benutzer.Ort, COUNT(*) AS Anzahl FROM benutzer GROUP BY benutzer.Ort HAVING Anzahl > 10 ORDER BY Anzahl DESC`
 
 Aufgabe 3
 
-`SELECT CONCAT(benutzer.Vorname,' ',benutzer.Name) AS Name, MAX(blog.Erstellt) FROM benutzer, blog WHERE benutzer.PNR=blog.PNR GROUP BY Name`
+ * `SELECT CONCAT(benutzer.Vorname,' ',benutzer.Name) AS Name, MAX(blog.Erstellt) FROM benutzer, blog WHERE benutzer.PNR=blog.PNR GROUP BY Name`
 
 
 
