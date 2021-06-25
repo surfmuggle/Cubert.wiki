@@ -227,3 +227,40 @@ Beziehungstabellen
 Aufgabe 1
 
 SELECT benutzer.Name, benutzer.Vorname, gruppe.Name FROM benutzer JOIN mitglied ON benutzer.PNR = mitglied.PNR JOIN gruppe ON mitglied.GNR = gruppe.GNR WHERE benutzer.Name LIKE 'Lindemann' AND benutzer.Vorname LIKE 'Erwin';
+
+Aufgabe 2
+
+` SELECT gruppe.Name, CONCAT(benutzer.Name,', ',benutzer.Vorname) AS Name FROM benutzer, gruppe, mitglied WHERE benutzer.PNR=mitglied.PNR AND mitglied.GNR=gruppe.GNR AND gruppe.Name like 'Schule ist auch Arbeit'`
+
+Aufgabe 3
+
+`SELECT gruppe.Name, CONCAT(benutzer.Vorname,' ',benutzer.Name) AS Name, mitglied.Beitritt FROM benutzer, gruppe, mitglied WHERE benutzer.PNR=mitglied.PNR AND mitglied.GNR=gruppe.GNR AND gruppe.Name like 'Mens sana in campari soda' ORDER BY mitglied.Beitritt ASC`
+
+Aufgabe 4 
+
+`SELECT gruppe.Name, bild.Kategorie FROM benutzer, bild, mitglied, gruppe WHERE benutzer.PNR=bild.PNR AND benutzer.PNR=mitglied.PNR AND mitglied.GNR=gruppe.GNR AND bild.Kategorie like 'Auto'`
+
+4.2.5.3
+
+Aufgabe 1
+
+a : `SELECT bild.Kategorie, COUNT(*) As Anzahl FROM benutzer, bild WHERE benutzer.PNR=bild.PNR GROUP BY bild.Kategorie`
+
+b :` SELECT bild.Kategorie, COUNT(*) As Anzahl FROM benutzer, bild WHERE benutzer.PNR=bild.PNR GROUP BY bild.Kategorie ORDER BY Anzahl DESC`
+
+c : `SELECT bild.Kategorie, COUNT(*) As Anzahl FROM benutzer, bild WHERE benutzer.PNR=bild.PNR GROUP BY bild.Kategorie HAVING Anzahl > 5 ORDER BY Anzahl DESC`
+
+
+Aufgabe 2
+
+a : `SELECT benutzer.Ort, COUNT(*) AS Anzahl FROM benutzer GROUP BY benutzer.Ort ORDER BY Anzahl DESC`
+
+b : `SELECT benutzer.Ort, COUNT(*) AS Anzahl FROM benutzer GROUP BY benutzer.Ort HAVING Anzahl > 10 ORDER BY Anzahl DESC`
+
+
+Aufgabe 3
+
+`SELECT CONCAT(benutzer.Vorname,' ',benutzer.Name) AS Name, MAX(blog.Erstellt) FROM benutzer, blog WHERE benutzer.PNR=blog.PNR GROUP BY Name`
+
+
+
