@@ -319,3 +319,11 @@ A4
 SELECT DISTINCT gruppe.NameFROM gruppe JOIN mitglied ON gruppe.GNR = mitglied.GNR
 JOIN benutzer ON mitglied.PNR = benutzer.PNRJOIN bild ON benutzer.PNR = bild.PNR
 WHERE bild.Kategorie LIKE 'Auto';
+
+1.4.1.6.4 länder die an deutschland angrenzen
+
+SELECT LandName2.Name FROM land AS LandName , nachbarland , land AS LandName2 WHERE 
+LandName.LNR = nachbarland.LNR1 AND nachbarland.LNR2 = LandName2.LNR OR
+LandName.LNR = nachbarland.LNR2 AND nachbarland.LNR1 = LandName2.LNR AND LandName.Name LIKE 'Deutschland'; 
+
+Fehlermeldung kommt weil nur maximal 1 join möglich ist.
