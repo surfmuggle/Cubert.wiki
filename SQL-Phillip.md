@@ -189,6 +189,21 @@ SELECT zufluss.Name AS Zufluss, ziel.Name AS Ziel
    AND zufluss.Name = 'Amper'
 ~~~
 
+### 6.4.2
+~~~
+SELECT l1.Name AS Land, l2.Name AS Nachbarland
+FROM land l1 JOIN nachbarland n1 ON l1.LNR = n1.LNR1 
+JOIN land l2 ON n1.LNR2 = l2.LNR
+WHERE n1.LNR1 LIKE 'D'
+
+UNION
+
+SELECT l2.Name AS Land, l1.Name AS Nachbarland
+FROM land l1 JOIN nachbarland n1 ON l1.LNR = n1.LNR1 
+JOIN land l2 ON n1.LNR2 = l2.LNR
+WHERE n1.LNR2 LIKE 'D'
+~~~
+
 ### 6.4.3
 ~~~
 SELECT DISTINCT zufluss.Name AS Zufluss, ziel.Name AS Ziel, land.Name AS Land
