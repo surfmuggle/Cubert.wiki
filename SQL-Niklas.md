@@ -137,3 +137,10 @@ Nr. 9: SELECT Name, Vorname, GebDat FROM benutzer WHERE GebDat < '1980-1-1'
 
 ### Daten-Detektive, Marketinganalyse
 * Nr. 1: `SELECT artikel.Name, kauf.Monat, kauf.Jahr, COUNT(*) AS Anzahl FROM kauf, belegzeile, artikel WHERE kauf.KAUFNR=belegzeile.KAUFNR AND belegzeile.EAN=artikel.EAN AND Partner = 'CDK-Markt' AND kauf.jahr=2020 AND belegzeile.EAN='4000417026002' GROUP BY kauf.Monat`
+
+### Daten-Detektive, Kombinieren der Datenquellen
+* Nr. 1: `SELECT * FROM z_karte, m_person WHERE z_karte.Familienname = m_person.Name AND z_karte.Vorname = m_person.Vorname AND z_karte.GebDatum=m_person.GebDat AND z_karte.Mail=m_person.Email`
+
+### Daten-Detektive, Erzeugen der Zuordnungstabelle
+* Nr. 1: `SELECT * FROM v_znrpnr, m_person, z_karte WHERE m_person.PNR=v_znrpnr.PNR AND v_znrpnr.ZNR=z_karte.ZNR AND m_person.Name='Winkelmann' AND m_person.Vorname='Carlo'`
+* Nr. 2: `SELECT z_kauf.Partner, z_kauf.Tag, z_kauf.Monat, z_kauf.Jahr FROM v_znrpnr, m_person, z_karte, z_kauf WHERE m_person.PNR=v_znrpnr.PNR AND v_znrpnr.ZNR=z_karte.ZNR AND z_karte.ZNR=z_kauf.ZNR AND m_person.Name='Winkelmann' AND m_person.Vorname='Carlo'`
