@@ -243,7 +243,7 @@ JOIN sprache ON gesprochen.SNR = sprache.SNR
 WHERE n1.LNR2 LIKE 'D' AND sprache.Name LIKE 'Deutsch'
 ~~~
 
-### 6.4.4 Welche Nachbarländer sprechen grundsätzlich die gleiche Sprache?
+### 6.4.7 Welche Nachbarländer sprechen grundsätzlich die gleiche Sprache?
 ~~~
 SELECT l1.Name AS Land1, s1.Name AS Sprache1, l2.name AS Land2, s2.Name AS Sprache2
 FROM nachbarland n JOIN land l1 ON n.LNR1 = l1.LNR
