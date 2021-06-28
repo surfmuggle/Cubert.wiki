@@ -213,6 +213,16 @@ SELECT DISTINCT zufluss.Name AS Zufluss, ziel.Name AS Ziel, land.Name AS Land
    AND land.Name LIKE 'Österreich'
 ~~~
 
+### 6.4.4
+~~~
+SELECT l1.Name AS Land1, k1.Name AS Kontinent1,
+       l2.Name AS Land2, k2.Name AS Kontinent2
+FROM land l1 JOIN kontinent k1 ON  l1.KNR = k1.KNR 
+             JOIN nachbarland n1 ON l1.LNR = n1.LNR1 
+             JOIN land l2 ON n1.LNR2 = l2.LNR 
+             JOIN kontinent k2 ON l2.KNR = k2.KNR
+WHERE k1.Name NOT LIKE k2.Name
+~~~
 
 # 4.2
 
