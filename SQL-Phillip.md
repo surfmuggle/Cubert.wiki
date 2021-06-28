@@ -529,3 +529,79 @@ SELECT COUNT(person.PNR), haushalt.Ort
 FROM haushalt JOIN person ON person.HNR = haushalt.HNR
 GROUP BY haushalt.Ort
 ~~~
+
+
+## 4.5.2
+
+### 4.5.2.1 Welche Artikel haben einen Nährwert über 1000 kJ?
+~~~
+SELECT Name, Naehrwert
+FROM artikel
+WHERE Naehrwert > 1000
+~~~
+
+### 4.5.2.2 Welche Artikel kommen von einem deutschen Hersteller
+~~~
+SELECT Name AS Artikel, EAN
+FROM artikel
+WHERE EAN LIKE '40%' 
+OR EAN LIKE '41%' 
+OR EAN LIKE '42%' 
+OR EAN LIKE '43%' 
+OR EAN LIKE '44%'
+~~~
+
+### 4.5.2.3 Welche Zahlkarten wurden vom 1. bis 4. April 2021 eingesetzt? Hilfe 
+~~~
+SELECT DISTINCT k.ZNR
+FROM kauf k 
+WHERE k.Jahr LIKE '2021' 
+AND k.Monat LIKE '4'
+AND (k.Tag LIKE '1'
+OR   k.Tag LIKE '2'
+OR   k.Tag LIKE '3'
+OR   k.Tag LIKE '4')
+~~~
+
+### 4.5.2.4 Wem gehören diese Karten jeweils
+~~~
+SELECT DISTINCT k.ZNR, karte.Familienname
+FROM kauf k JOIN karte ON k.ZNR = karte.ZNR
+WHERE k.Jahr LIKE '2021' 
+AND k.Monat LIKE '4'
+AND (k.Tag LIKE '1'
+OR   k.Tag LIKE '2'
+OR   k.Tag LIKE '3'
+OR   k.Tag LIKE '4')
+
+~~~
+
+### 4.5.2.5 Was hat "Gernot Christ" im April 2021 alles eingekauft? Hilfe 
+~~~
+SELECT artikel.Name, karte.Familienname, karte.Vorname
+FROM artikel JOIN belegzeile ON artikel.EAN = belegzeile.EAN
+JOIN kauf ON belegzeile.KAUFNR = kauf.KAUFNR
+JOIN karte ON kauf.ZNR = karte.ZNR 
+WHERE karte.Familienname LIKE 'Christ'
+AND karte.Vorname LIKE 'Gernot'
+AND kauf.Jahr LIKE '2021'
+AND kauf.Monat LIKE '4'
+~~~
+
+### 4.5.2.6... und wie viel von jedem Artikel jeweils?
+~~~
+SELECT artikel.Name, COUNT(artikel.Name) AS Anzahl,
+       karte.Familienname, karte.Vorname
+FROM artikel 
+JOIN belegzeile ON artikel.EAN = belegzeile.EAN
+JOIN kauf ON belegzeile.KAUFNR = kauf.KAUFNR
+JOIN karte ON kauf.ZNR = karte.ZNR 
+
+WHERE karte.Familienname LIKE 'Christ'
+AND karte.Vorname LIKE 'Gernot'
+AND kauf.Jahr LIKE '2021'
+AND kauf.Monat LIKE '4'
+
+GROUP BY artikel.Name
+ORDER BY COUNT(artikel.Name)
+~~~
