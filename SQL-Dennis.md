@@ -320,10 +320,60 @@ SELECT DISTINCT gruppe.NameFROM gruppe JOIN mitglied ON gruppe.GNR = mitglied.GN
 JOIN benutzer ON mitglied.PNR = benutzer.PNRJOIN bild ON benutzer.PNR = bild.PNR
 WHERE bild.Kategorie LIKE 'Auto';
 
-1.4.1.6.4 länder die an deutschland angrenzen
+1.4.1.6 länder die an deutschland angrenzen
 
 SELECT LandName2.Name FROM land AS LandName , nachbarland , land AS LandName2 WHERE 
 LandName.LNR = nachbarland.LNR1 AND nachbarland.LNR2 = LandName2.LNR OR
 LandName.LNR = nachbarland.LNR2 AND nachbarland.LNR1 = LandName2.LNR AND LandName.Name LIKE 'Deutschland'; 
 
 Fehlermeldung kommt weil nur maximal 1 join möglich ist.
+
+4.2.5.3
+a. Wie viele Bilder sind pro Kategorie gespeichert?
+
+SELECT bild.Kategorie, COUNT(bild.Kategorie)
+FROM bild
+GROUP BY bild.Kategorie
+
+b. Sortiere nach der Anzahl absteigend.
+
+SELECT bild.Kategorie, COUNT(bild.Kategorie)
+FROM bild
+GROUP BY bild.Kategorie
+ORDER BY COUNT(bild.Kategorie)
+
+c. Gib nur die Kategorien mit mehr als 5 Bildern aus.
+
+SELECT bild.Kategorie, COUNT(bild.Kategorie)
+FROM bild
+GROUP BY bild.Kategorie
+HAVING COUNT(bild.Kategorie)>5
+
+
+4.2.6.6 
+Wer sind die Freunde von Siegmund Böhmer?
+
+SELECT freund2.*
+  FROM benutzer, freund2
+ WHERE benutzer.Name = 'Böhmer' AND benutzer.Vorname = 'Siegmund'
+   AND benutzer.PNR = freund2.PNR1
+4.2.6.6 
+Wie viele Freunde hat Norbert Hagedorn?
+
+SELECT COUNT(*)
+  FROM benutzer, freund2
+ WHERE benutzer.Name = 'Hagedorn' AND benutzer.Vorname = 'Norbert'
+   AND benutzer.PNR = freund2.PNR1
+
+4.2.6.6
+Wie viele Benutzer hat Herr Paul Winkelmann letztendlich geworben
+
+SELECT COUNT(hierarchie.KindPNR) AS Anzahl
+FROM hierarchie JOIN benutzer ON hierarchie.ElternPNR = benutzer.PNR
+WHERE benutzer.PNR = (SELECT PNR FROM benutzer WHERE Vorname LIKE 'Paul' AND Name LIKE 'Winkelmann')
+Erweiterung: Gib auch die Anzahl der Benutzer in der jeweiligen Stufe an.
+
+SELECT COUNT(hierarchie.KindPNR) AS Anzahl, hierarchie.Stufe
+FROM hierarchie JOIN benutzer ON hierarchie.ElternPNR = benutzer.PNR
+WHERE benutzer.PNR = (SELECT PNR FROM benutzer WHERE Vorname LIKE 'Paul' AND Name LIKE 'Winkelmann')
+GROUP BY hierarchie.Stufe
