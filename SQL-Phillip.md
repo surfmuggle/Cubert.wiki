@@ -224,6 +224,25 @@ FROM land l1 JOIN kontinent k1 ON  l1.KNR = k1.KNR
 WHERE k1.Name NOT LIKE k2.Name
 ~~~
 
+### 6.4.6
+~~~
+SELECT l1.Name AS Land, l2.Name AS Nachbarland, sprache.Name
+FROM land l1 JOIN nachbarland n1 ON l1.LNR = n1.LNR1 
+JOIN land l2 ON n1.LNR2 = l2.LNR
+JOIN gesprochen ON l2.LNR = gesprochen.LNR
+JOIN sprache ON gesprochen.SNR = sprache.SNR
+WHERE n1.LNR1 LIKE 'D' AND sprache.Name LIKE 'Deutsch'
+
+UNION
+
+SELECT l2.Name AS Land, l1.Name AS Nachbarland, sprache.Name
+FROM land l1 JOIN nachbarland n1 ON l1.LNR = n1.LNR1 
+JOIN land l2 ON n1.LNR2 = l2.LNR
+JOIN gesprochen ON l1.LNR = gesprochen.LNR
+JOIN sprache ON gesprochen.SNR = sprache.SNR
+WHERE n1.LNR2 LIKE 'D' AND sprache.Name LIKE 'Deutsch'
+~~~
+
 # 4.2
 
 ## 4.2.2
