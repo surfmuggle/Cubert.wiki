@@ -257,5 +257,46 @@ Aufgabe 3
 
  * `SELECT CONCAT(benutzer.Vorname,' ',benutzer.Name) AS Name, MAX(blog.Erstellt) FROM benutzer, blog WHERE benutzer.PNR=blog.PNR GROUP BY Name`
 
+Soziales Netzwerk - Beziehungen innerhalb Tabellen
+4.2.6.6
+
+Aufgabe 1
+
+` SELECT werber.Name, werber.Vorname FROM benutzer AS neuer, benutzer AS werber WHERE neuer.WerberPNR = werber.PNR AND neuer.Email like 'lindemannerwin71@elgoog.com'`
+
+Aufgabe 2
+
+`SELECT freund.* FROM benutzer, freund WHERE benutzer.Name like 'Böhmer' AND benutzer.Vorname like 'Siegmund' AND (benutzer.PNR=freund.PNR1 OR benutzer.PNR=freund.PNR2) ;freund2 view: SELECT freund2.* FROM freund2, benutzer WHERE benutzer.Name='Böhmer' AND benutzer.Vorname='Siegmund' AND benutzer.PNR=freund2.PNR1`
+
+Aufgabe 3
+
+` SELECT COUNT(*) AS AnzahlFreunde FROM benutzer, freund WHERE benutzer.Name like 'Hagedorn' AND benutzer.Vorname like 'Norbert' AND (benutzer.PNR=freund.PNR1 OR benutzer.PNR=freund.PNR2) ;`
+
+` SELECT COUNT(*) AS AnzahlFreunde FROM freund2, benutzer WHERE benutzer.Name='Hagedorn' AND benutzer.Vorname='Norbert' AND benutzer.PNR=freund2.PNR1`
+
+Aufgabe 4
+
+`SELECT COUNT(*) AS AnzahlWerber FROM benutzer, hierarchie WHERE benutzer.PNR=hierarchie.ElternPNR AND benutzer.Name='Winkelmann' AND benutzer.Vorname='Paul'`
+
+
+Fehlende Join Partner 
+4.2.7.3
+
+Aufgabe 1
+
+`SELECT Name, InitiatorPNR FROM gruppe WHERE InitiatorPNR IS NULL`
+
+Aufgabe 2
+
+`SELECT Name, InitiatorPNR FROM gruppe WHERE InitiatorPNR IS NOT NULL`
+
+Aufgabe 3
+
+`SELECT gruppe.Name, CONCAT(benutzer.Name,', ',benutzer.Vorname) AS Nutzer FROM benutzer LEFT OUTER JOIN gruppe ON benutzer.PNR=gruppe.InitiatorPNR ORDER BY Nutzer ASC`
+
+Aufgabe 4
+
+`SELECT CONCAT(benutzer.Name, ', ', benutzer.Vorname) AS Benutzer, COUNT(gruppe.GNR) AS Erstellte_Gruppen FROM benutzer LEFT JOIN gruppe ON benutzer.PNR = gruppe.InitiatorPNR GROUP BY benutzer.Name ORDER BY benutzer.Name`
+
 
 
