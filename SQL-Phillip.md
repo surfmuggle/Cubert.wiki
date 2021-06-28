@@ -181,7 +181,7 @@ WHERE ort.LNR LIKE 'F'))
 
 ## 4.1.6.4 Übungen
  
-### 6.4.1
+### 6.4.1 In welchen Fluss mündet die Amper?
 ~~~
 SELECT zufluss.Name AS Zufluss, ziel.Name AS Ziel
   FROM fluss AS ziel, fluss AS zufluss
@@ -189,7 +189,7 @@ SELECT zufluss.Name AS Zufluss, ziel.Name AS Ziel
    AND zufluss.Name = 'Amper'
 ~~~
 
-### 6.4.2
+### 6.4.2 Welche Länder grenzen an Deutschland (mit Ausgabe der Ländernamen)?
 ~~~
 SELECT l1.Name AS Land, l2.Name AS Nachbarland
 FROM land l1 JOIN nachbarland n1 ON l1.LNR = n1.LNR1 
@@ -204,7 +204,7 @@ JOIN land l2 ON n1.LNR2 = l2.LNR
 WHERE n1.LNR2 LIKE 'D'
 ~~~
 
-### 6.4.3
+### 6.4.3 Welche österreichischen Flüsse münden in die Donau?
 ~~~
 SELECT DISTINCT zufluss.Name AS Zufluss, ziel.Name AS Ziel, land.Name AS Land
   FROM fluss AS ziel, fluss AS zufluss JOIN stadtfluss ON zufluss.FNR = stadtfluss.FNR JOIN ort ON stadtfluss.ONR = ort.ONR JOIN land ON ort.LNR = land.LNR
@@ -213,7 +213,7 @@ SELECT DISTINCT zufluss.Name AS Zufluss, ziel.Name AS Ziel, land.Name AS Land
    AND land.Name LIKE 'Österreich'
 ~~~
 
-### 6.4.4
+### 6.4.4 Welche Länder haben Nachbarn in anderen Kontinenten?
 ~~~
 SELECT l1.Name AS Land1, k1.Name AS Kontinent1,
        l2.Name AS Land2, k2.Name AS Kontinent2
@@ -224,7 +224,7 @@ FROM land l1 JOIN kontinent k1 ON  l1.KNR = k1.KNR
 WHERE k1.Name NOT LIKE k2.Name
 ~~~
 
-### 6.4.6
+### 6.4.6 Bei welchen Nachbarn von Deutschland wird Deutsch gesprochen?
 ~~~
 SELECT l1.Name AS Land, l2.Name AS Nachbarland, sprache.Name
 FROM land l1 JOIN nachbarland n1 ON l1.LNR = n1.LNR1 
@@ -241,6 +241,19 @@ JOIN land l2 ON n1.LNR2 = l2.LNR
 JOIN gesprochen ON l1.LNR = gesprochen.LNR
 JOIN sprache ON gesprochen.SNR = sprache.SNR
 WHERE n1.LNR2 LIKE 'D' AND sprache.Name LIKE 'Deutsch'
+~~~
+
+### 6.4.4 Welche Nachbarländer sprechen grundsätzlich die gleiche Sprache?
+~~~
+SELECT l1.Name AS Land1, s1.Name AS Sprache1, l2.name AS Land2, s2.Name AS Sprache2
+FROM nachbarland n JOIN land l1 ON n.LNR1 = l1.LNR
+JOIN gesprochen g1 ON l1.LNR = g1.LNR
+JOIN sprache s1 ON g1.SNR = s1.SNR
+JOIN land l2 ON l2.LNR = n.LNR2
+JOIN gesprochen g2 ON l2.LNR = g2.LNR
+JOIN sprache s2 ON g2.SNR = s2.SNR
+
+WHERE s1.Name LIKE s2.NAME
 ~~~
 
 # 4.2
