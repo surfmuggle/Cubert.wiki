@@ -149,3 +149,11 @@ Nr. 9: SELECT Name, Vorname, GebDat FROM benutzer WHERE GebDat < '1980-1-1'
 ### Daten-Detektive, Erzeugen der Zuordnungstabelle
 * Nr. 1: `SELECT * FROM v_znrpnr, m_person, z_karte WHERE m_person.PNR=v_znrpnr.PNR AND v_znrpnr.ZNR=z_karte.ZNR AND m_person.Name='Winkelmann' AND m_person.Vorname='Carlo'`
 * Nr. 2: `SELECT z_kauf.Partner, z_kauf.Tag, z_kauf.Monat, z_kauf.Jahr FROM v_znrpnr, m_person, z_karte, z_kauf WHERE m_person.PNR=v_znrpnr.PNR AND v_znrpnr.ZNR=z_karte.ZNR AND z_karte.ZNR=z_kauf.ZNR AND m_person.Name='Winkelmann' AND m_person.Vorname='Carlo'`
+
+### Daten-Detektive, Auswertung - Wohnort
+* Nr. 2: `SELECT * FROM m_haushalt, m_person, znrpnr, z_karte, z_kauf WHERE m_haushalt.HNR=m_person.HNR AND m_person.PNR=znrpnr.PNR AND znrpnr.ZNR=z_karte.ZNR AND z_karte.ZNR=z_kauf.ZNR AND m_haushalt.Ort=z_kauf.Ort`
+* Nr. 3: `SELECT COUNT(*) AS Anzahl, m_person.PNR, m_person.Name, m_person.Vorname, z_kauf.Ort AS Kaufort, m_haushalt.Ort FROM m_haushalt, m_person, znrpnr, z_karte, z_kauf WHERE m_haushalt.HNR=m_person.HNR AND m_person.PNR=znrpnr.PNR AND znrpnr.ZNR=z_karte.ZNR AND z_karte.ZNR=z_kauf.ZNR AND m_haushalt.Ort<>z_kauf.Ort GROUP BY z_kauf.Ort`
+
+### Daten-Detektive, Auswertung pro Karte
+* Nr. 3.1: `SELECT k.KAUFNR, SUM(a.Naehrwert) AS "Summe Naehrwert" FROM z_kauf k, z_belegzeile b, z_artikel a WHERE k.KAUFNR=b.KAUFNR AND b.EAN=a.EAN GROUP BY k.KAUFNR`
+* Nr. 3.2: `SELECT z.ZNR, z.Familienname, SUM(a.Naehrwert) AS "Summe Naehrwert" FROM z_karte z, z_kauf k, z_belegzeile b, z_artikel a WHERE z.ZNR=k.ZNR AND k.KAUFNR=b.KAUFNR AND b.EAN=a.EAN AND k.Monat=4 GROUP BY z.ZNR, z.Familienname ORDER BY SUM(a.Naehrwert) DESC`
