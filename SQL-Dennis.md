@@ -357,6 +357,7 @@ SELECT freund2.*
   FROM benutzer, freund2
  WHERE benutzer.Name = 'Böhmer' AND benutzer.Vorname = 'Siegmund'
    AND benutzer.PNR = freund2.PNR1
+
 4.2.6.6 
 Wie viele Freunde hat Norbert Hagedorn?
 
