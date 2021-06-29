@@ -21,6 +21,10 @@ A 5) Orte > 10 Mio Einwohner mit Land absteigend sortiert
      Orte > 1 Mio Einwohner in Europa
      Orte > 1 Mio Einwohner Where Land Einwohner < 10 Mio
      Haupstädte der Länder
+
+
+
+
 ~~~
 SELECT ort.Name, ort.Einwohner, land.Name, kontinent.name FROM ort JOIN land ON ort.LNR=land.LNR JOIN kontinent ON land.KNR = kontinent.KNR 
 WHERE ort.Einwohner >= 1000000 AND kontinent.name = 'Europa' ORDER BY ort.Einwohner DESC;
@@ -279,24 +283,14 @@ Aufgabe 4
 `SELECT COUNT(*) AS AnzahlWerber FROM benutzer, hierarchie WHERE benutzer.PNR=hierarchie.ElternPNR AND benutzer.Name='Winkelmann' AND benutzer.Vorname='Paul'`
 
 
-Fehlende Join Partner 
-4.2.7.3
+### 4.2.7.3  Fehlende Join Partner 
 
-Aufgabe 1
+* Aufgabe 1 `SELECT Name, InitiatorPNR FROM gruppe WHERE InitiatorPNR IS NULL`
 
-`SELECT Name, InitiatorPNR FROM gruppe WHERE InitiatorPNR IS NULL`
+* Aufgabe 2 `SELECT Name, InitiatorPNR FROM gruppe WHERE InitiatorPNR IS NOT NULL`
 
-Aufgabe 2
+* Aufgabe 3 `SELECT gruppe.Name, CONCAT(benutzer.Name,', ',benutzer.Vorname) AS Nutzer FROM benutzer LEFT OUTER JOIN gruppe ON benutzer.PNR=gruppe.InitiatorPNR ORDER BY Nutzer ASC`
 
-`SELECT Name, InitiatorPNR FROM gruppe WHERE InitiatorPNR IS NOT NULL`
-
-Aufgabe 3
-
-`SELECT gruppe.Name, CONCAT(benutzer.Name,', ',benutzer.Vorname) AS Nutzer FROM benutzer LEFT OUTER JOIN gruppe ON benutzer.PNR=gruppe.InitiatorPNR ORDER BY Nutzer ASC`
-
-Aufgabe 4
-
-`SELECT CONCAT(benutzer.Name, ', ', benutzer.Vorname) AS Benutzer, COUNT(gruppe.GNR) AS Erstellte_Gruppen FROM benutzer LEFT JOIN gruppe ON benutzer.PNR = gruppe.InitiatorPNR GROUP BY benutzer.Name ORDER BY benutzer.Name`
-
+* Aufgabe 4 `SELECT CONCAT(benutzer.Name, ', ', benutzer.Vorname) AS Benutzer, COUNT(gruppe.GNR) AS Erstellte_Gruppen FROM benutzer LEFT JOIN gruppe ON benutzer.PNR = gruppe.InitiatorPNR GROUP BY benutzer.Name ORDER BY benutzer.Name`
 
 
