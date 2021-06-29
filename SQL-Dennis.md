@@ -349,6 +349,7 @@ FROM bild
 GROUP BY bild.Kategorie
 HAVING COUNT(bild.Kategorie)>5
 
+## 4.2.6 Beziehungen innerhalb von Tabellen
 
 4.2.6.6 
 Wer sind die Freunde von Siegmund Böhmer?
@@ -358,16 +359,14 @@ SELECT freund2.*
  WHERE benutzer.Name = 'Böhmer' AND benutzer.Vorname = 'Siegmund'
    AND benutzer.PNR = freund2.PNR1
 
-4.2.6.6 
-Wie viele Freunde hat Norbert Hagedorn?
+### 4.2.6.6  Wie viele Freunde hat Norbert Hagedorn?
 
 SELECT COUNT(*)
   FROM benutzer, freund2
  WHERE benutzer.Name = 'Hagedorn' AND benutzer.Vorname = 'Norbert'
    AND benutzer.PNR = freund2.PNR1
 
-4.2.6.6
-Wie viele Benutzer hat Herr Paul Winkelmann letztendlich geworben
+### 4.2.6.6 Wie viele Benutzer hat Herr Paul Winkelmann letztendlich geworben
 
 SELECT COUNT(hierarchie.KindPNR) AS Anzahl
 FROM hierarchie JOIN benutzer ON hierarchie.ElternPNR = benutzer.PNR
