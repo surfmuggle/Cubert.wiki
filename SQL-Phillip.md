@@ -490,7 +490,7 @@ WHERE mitglied.PNR IS NULL
 ~~~
 
 
-# 4.5
+# 4.5  Daten-Detektive
 
 ## 4.5.1
 
@@ -531,7 +531,7 @@ GROUP BY haushalt.Ort
 ~~~
 
 
-## 4.5.2
+## 4.5.2 
 
 ### 4.5.2.1 Welche Artikel haben einen Nährwert über 1000 kJ?
 ~~~
