@@ -410,3 +410,30 @@ A5 In welchen Gruppen ist der Initiator inzwischen nicht mehr Mitglied?
 SELECT gruppe.Name
 FROM gruppe LEFT OUTER JOIN mitglied on gruppe.InitiatorPNR = mitglied.PNR
 WHERE mitglied.PNR IS NULL
+
+
+
+4.5 Daten-Detektive
+
+
+4.5.1
+
+4.5.1 A1 Wer heißt alles mit Vornamen "Emma"?
+
+SELECT Vorname, Name FROM person WHERE Vorname LIKE 'Emma';
+
+4.5.1 A2 Welche Haushalte gibt es in Mainz?
+
+SELECT person.name, person.Vorname, haushalt.HNR, haushalt.Ort FROM person JOIN haushalt ON person.HNR = haushalt.HNR
+WHERE haushalt.ort LIKE 'Mainz'
+
+4.5.1 A3 Welche Personen wohnen in Mainz?
+
+SELECT person.name, person.Vorname, haushalt.HNR, haushalt.Ort FROM person JOIN haushalt ON person.HNR = haushalt.HNR
+WHERE haushalt.ort LIKE 'Mainz' ORDER BY person.Name
+
+4.5.1 A4 Wie viele Haushalte gibt es in der Beispieldatenbank jeweils in einem Ort?
+
+SELECT COUNT(HNR), Ort FROM haushalt GROUP BY Ort
+
+
