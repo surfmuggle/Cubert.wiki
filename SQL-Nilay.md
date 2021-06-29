@@ -293,4 +293,30 @@ Aufgabe 4
 
 * Aufgabe 4 `SELECT CONCAT(benutzer.Name, ', ', benutzer.Vorname) AS Benutzer, COUNT(gruppe.GNR) AS Erstellte_Gruppen FROM benutzer LEFT JOIN gruppe ON benutzer.PNR = gruppe.InitiatorPNR GROUP BY benutzer.Name ORDER BY benutzer.Name`
 
+### 4.5.1
+
+Aufgaben zum Aufwärmen
+
+1: `SELECT * FROM person WHERE Vorname='Emma'`
+
+2: `SELECT * FROM haushalt WHERE Ort='Mainz'`
+
+3: `SELECT * FROM person, haushalt WHERE person.HNR=haushalt.HNR AND haushalt.Ort='Mainz' ORDER BY person.Name ASC`
+
+4: `SELECT haushalt.Ort, COUNT(*) AS Anzahl FROM haushalt GROUP BY haushalt.Ort`
+
+5: `SELECT haushalt.Ort, COUNT(person.PNR) AS Anzahl FROM haushalt, person GROUP BY haushalt.Ort`
+
+### 4.5.2
+Aufgaben zum Kennenlernen der Datenbank
+
+1: `SELECT * FROM artikel WHERE Naehrwert>1000`
+
+
+
+
+
+
+
+
 
