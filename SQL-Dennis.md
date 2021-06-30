@@ -436,4 +436,36 @@ WHERE haushalt.ort LIKE 'Mainz' ORDER BY person.Name
 
 SELECT COUNT(HNR), Ort FROM haushalt GROUP BY Ort
 
+4.5.1 A5 Wie viele Personen wohnen jeweils einem Ort?
 
+SELECT COUNT(person.PNR), haushalt.Ort FROM haushalt 
+JOIN person ON person.HNR = haushalt.HNR GROUP BY haushalt.Ort
+4.5.2
+
+4.5.2 A1 Welche Artikel haben einen Nährwert über 1000 kJ?
+
+SELECT Name, Naehrwert FROM artikel WHERE Naehrwert > 1000
+
+4.5.2 A2 Welche Artikel kommen von einem deutschen Hersteller
+
+SELECT Name AS Artikel, EANFROM artikel
+WHERE EAN LIKE '40%' OR EAN LIKE '41%' 
+OR EAN LIKE '42%' OR EAN LIKE '43%' OR EAN LIKE '44%'
+
+4.5.2 A3 Welche Zahlkarten wurden vom 1. bis 4. April 2021 eingesetzt? Hilfe
+
+SELECT DISTINCT k.ZNRFROM kauf k 
+WHERE k.Jahr LIKE '2021' AND k.Monat LIKE '4'
+AND (k.Tag LIKE '1'OR   k.Tag LIKE '2'
+OR   k.Tag LIKE '3'OR   k.Tag LIKE '4')
+
+4.5.2 A4 Wem gehören diese Karten jeweils
+
+SELECT DISTINCT k.ZNR, karte.Familienname
+FROM kauf k JOIN karte ON k.ZNR = karte.ZNR
+WHERE k.Jahr LIKE '2021' 
+AND k.Monat LIKE '4'
+AND (k.Tag LIKE '1'
+OR   k.Tag LIKE '2'
+OR   k.Tag LIKE '3'
+OR   k.Tag LIKE '4')
