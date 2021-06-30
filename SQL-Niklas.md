@@ -157,3 +157,9 @@ Nr. 9: SELECT Name, Vorname, GebDat FROM benutzer WHERE GebDat < '1980-1-1'
 ### Daten-Detektive, Auswertung pro Karte
 * Nr. 3.1: `SELECT k.KAUFNR, SUM(a.Naehrwert) AS "Summe Naehrwert" FROM z_kauf k, z_belegzeile b, z_artikel a WHERE k.KAUFNR=b.KAUFNR AND b.EAN=a.EAN GROUP BY k.KAUFNR`
 * Nr. 3.2: `SELECT z.ZNR, z.Familienname, SUM(a.Naehrwert) AS "Summe Naehrwert" FROM z_karte z, z_kauf k, z_belegzeile b, z_artikel a WHERE z.ZNR=k.ZNR AND k.KAUFNR=b.KAUFNR AND b.EAN=a.EAN AND k.Monat=4 GROUP BY z.ZNR, z.Familienname ORDER BY SUM(a.Naehrwert) DESC`
+
+### Daten-Detektive, Vergleich mit Haushalt
+* Nr. 1: `SELECT * FROM m_person, m_haushalt WHERE m_haushalt.HNR=m_person.HNR AND m_haushalt.HNR IN (7682902, 5645701, 1075001)`
+
+### Daten-Detektive, Weitere Möglichkeiten
+* Nr. 1: `SELECT m_haushalt.HNR, z_artikel.Name FROM m_person, m_haushalt, znrpnr, z_karte, z_kauf, z_belegzeile, z_artikel WHERE m_haushalt.HNR=m_person.HNR AND m_person.PNR=znrpnr.PNR AND znrpnr.ZNR=z_karte.ZNR AND z_karte.ZNR=z_kauf.ZNR AND z_kauf.KAUFNR=z_belegzeile.KAUFNR AND z_belegzeile.EAN=z_artikel.EAN AND m_haushalt.HNR IN (6684903, 6695303, 6705902)`
