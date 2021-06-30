@@ -609,25 +609,103 @@ ORDER BY COUNT(artikel.Name)
 # 4.5
 ##4.5.3
 ~~~
+1.)
+SELECT * 
+  FROM artikel
+WHERE Name LIKE '%schokolade%'
+
+2.)
+SELECT COUNT(*) AS Anzahl, k.Monat, k.Jahr, a.Name
+  FROM kauf k, belegzeile b, artikel a
+ WHERE k.KAUFNR = b.KAUFNR
+   AND a.EAN = b.EAN
+   AND Partner = 'CDK-Markt'
+   AND k.jahr   = 2020
+   AND b.EAN    = '4000417026002'
+GROUP BY k.Monat
+ORDER BY k.Monat
 ~~~
+
 ##4.5.4
 ~~~
+1.)
+SELECT z_karte.ZNR, m_person.PNR, m_person.Name, m_person.Vorname
+  FROM z_karte, m_person 
+WHERE z_karte.Familienname = m_person.Name 
+AND   z_karte.Vorname = m_person.Vorname
+
+2.)
+SELECT z_karte.ZNR, m_person.PNR, m_person.Name, m_person.Vorname
+  FROM z_karte, m_person 
+WHERE z_karte.Familienname = m_person.Name 
+AND   z_karte.Vorname = m_person.Vorname
+AND   z_karte.GebDatum= m_person.GebDat
+AND   z_karte.Mail= m_person.Email
 ~~~
+
 ##4.5.5
 ~~~
+1.)
+SELECT znrpnr.*
+  FROM znrpnr JOIN m_person ON znrpnr. PNR = m_person.PNR
+
+WHERE m_person.Vorname LIKE 'Carlo'
+AND m_person.Name LIKE 'Winkelmann'
+
+2.)
+SELECT m_person.Name, z_kauf.Partner,
+CONCAT(z_kauf.Tag, '.', z_kauf.Monat, '.', z_kauf.Jahr) AS Date
+  FROM m_person JOIN znrpnr ON m_person.PNR = znrpnr.PNR
+  JOIN z_karte ON znrpnr.ZNR = z_karte.ZNR 
+  JOIN z_kauf ON z_karte.ZNR= z_kauf.ZNR
+WHERE m_person.Vorname LIKE 'Carlo'
+AND m_person.Name LIKE 'Winkelmann'
 ~~~
+
 ##4.5.6
 ~~~
+1.)
+SELECT DISTINCT p.PNR, p.Name, p.Vorname, 
+k.Ort AS Kaufort, h.Ort AS Wohnort
+FROM m_haushalt h JOIN m_person p ON h.HNR = p.HNR
+JOIN znrpnr z ON p.PNR = z.PNR
+JOIN z_kauf k ON z.ZNR = k.ZNR
+WHERE h.Ort <> k.Ort
+
+2.)
+SELECT COUNT(*) AS Anzahl, p.PNR, p.Name, p.Vorname, 
+k.Ort AS Kaufort, h.Ort AS Wohnort
+FROM m_haushalt h JOIN m_person p ON h.HNR = p.HNR
+JOIN znrpnr z ON p.PNR = z.PNR
+JOIN z_kauf k ON z.ZNR = k.ZNR
+WHERE h.Ort <> k.Ort
+GROUP BY k.Ort
 ~~~
-##4.5.7
-~~~
-~~~
+
 ##4.5.8
 ~~~
+1.)
+SELECT k.KAUFNR, SUM(a.Naehrwert) AS "Summe Naehrwert"
+  FROM z_kauf k, z_belegzeile b, z_artikel a
+ WHERE a.EAN = b.EAN
+ AND b.KAUFNR = k.KAUFNR
+ GROUP BY k.KAUFNR
+
+2.)
+SELECT z.ZNR, z.Familienname, SUM(a.Naehrwert) AS "Summe Naehrwert"
+  FROM z_karte z, z_kauf k, z_belegzeile b, z_artikel a
+ WHERE a.EAN = b.EAN
+ AND b.KAUFNR = k.KAUFNR
+ AND k.ZNR = z.ZNR
+ AND k.Monat LIKE '4'
+ AND k.Jahr LIKE '2021'
+ GROUP BY z.ZNR, z.Familienname
+ ORDER BY SUM(a.Naehrwert) DESC
 ~~~
+
 ##4.5.9
 ~~~
-~~~
-##4.5.10
-~~~
+SELECT * 
+FROM m_person JOIN  m_haushalt ON m_person.HNR = m_haushalt.HNR  
+WHERE m_haushalt.HNR IN (7682902, 5645701, 1075001)
 ~~~
