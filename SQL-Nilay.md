@@ -312,6 +312,22 @@ Aufgaben zum Kennenlernen der Datenbank
 
 1: `SELECT * FROM artikel WHERE Naehrwert>1000`
 
+2:
+
+3: SELECT DISTINCT karte.ZNR FROM karte, kauf WHERE karte.ZNR=kauf.ZNR AND kauf.Tag<='4' AND kauf.Monat='4' AND kauf.Jahr='2021'
+
+4: SELECT DISTINCT karte.ZNR, karte.Vorname, karte.Familienname FROM karte, kauf WHERE karte.ZNR=kauf.ZNR AND kauf.Tag<='4' AND kauf.Monat='4' AND kauf.Jahr='2021'
+
+5: SELECT DISTINCT artikel.Name FROM karte, kauf, belegzeile, artikel WHERE karte.ZNR=kauf.ZNR AND kauf.KAUFNR=belegzeile.KAUFNR AND belegzeile.EAN=artikel.EAN AND karte.Familienname='Christ' AND karte.Vorname='Gernot' AND kauf.Monat='4' AND kauf.Jahr='2021'
+
+6: SELECT artikel.Name, COUNT(*) AS Anzahl FROM karte, kauf, belegzeile, artikel WHERE karte.ZNR=kauf.ZNR AND kauf.KAUFNR=belegzeile.KAUFNR AND belegzeile.EAN=artikel.EAN AND karte.Familienname='Christ' AND karte.Vorname='Gernot' AND kauf.Monat=4 AND kauf.Jahr=2021 GROUP BY artikel.Name
+
+### 4.5.4
+
+1: SELECT * FROM z_karte, m_person WHERE z_karte.Familienname = m_person.Name AND z_karte.Vorname = m_person.Vorname AND z_karte.GebDatum=m_person.GebDat AND z_karte.Mail=m_person.Email
+
+
+
 
 
 
