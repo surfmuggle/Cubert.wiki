@@ -430,42 +430,97 @@ WHERE haushalt.ort LIKE 'Mainz'
 4.5.1 A3 Welche Personen wohnen in Mainz?
 
 SELECT person.name, person.Vorname, haushalt.HNR, haushalt.Ort FROM person JOIN haushalt ON person.HNR = haushalt.HNR
-WHERE haushalt.ort LIKE 'Mainz' ORDER BY person.Name
+WHERE haushalt.ort LIKE 'Mainz' ORDER BY person.Name;
 
 4.5.1 A4 Wie viele Haushalte gibt es in der Beispieldatenbank jeweils in einem Ort?
 
-SELECT COUNT(HNR), Ort FROM haushalt GROUP BY Ort
+SELECT COUNT(HNR), Ort FROM haushalt GROUP BY Ort;
 
 4.5.1 A5 Wie viele Personen wohnen jeweils einem Ort?
 
 SELECT COUNT(person.PNR), haushalt.Ort FROM haushalt 
-JOIN person ON person.HNR = haushalt.HNR GROUP BY haushalt.Ort
+JOIN person ON person.HNR = haushalt.HNR GROUP BY haushalt.Ort;
 4.5.2
 
 4.5.2 A1 Welche Artikel haben einen Nährwert über 1000 kJ?
 
-SELECT Name, Naehrwert FROM artikel WHERE Naehrwert > 1000
+SELECT Name, Naehrwert FROM artikel WHERE Naehrwert > 1000;
 
 4.5.2 A2 Welche Artikel kommen von einem deutschen Hersteller
 
 SELECT Name AS Artikel, EANFROM artikel
 WHERE EAN LIKE '40%' OR EAN LIKE '41%' 
-OR EAN LIKE '42%' OR EAN LIKE '43%' OR EAN LIKE '44%'
+OR EAN LIKE '42%' OR EAN LIKE '43%' OR EAN LIKE '44%';
 
 4.5.2 A3 Welche Zahlkarten wurden vom 1. bis 4. April 2021 eingesetzt? Hilfe
 
 SELECT DISTINCT k.ZNRFROM kauf k 
 WHERE k.Jahr LIKE '2021' AND k.Monat LIKE '4'
-AND (k.Tag LIKE '1'OR   k.Tag LIKE '2'
-OR   k.Tag LIKE '3'OR   k.Tag LIKE '4')
+AND (k.Tag LIKE '1'OR k.Tag LIKE '2'
+OR k.Tag LIKE '3'OR k.Tag LIKE '4');
 
 4.5.2 A4 Wem gehören diese Karten jeweils
 
 SELECT DISTINCT k.ZNR, karte.Familienname
 FROM kauf k JOIN karte ON k.ZNR = karte.ZNR
-WHERE k.Jahr LIKE '2021' 
-AND k.Monat LIKE '4'
-AND (k.Tag LIKE '1'
-OR   k.Tag LIKE '2'
-OR   k.Tag LIKE '3'
-OR   k.Tag LIKE '4')
+WHERE k.Jahr LIKE '2021' AND k.Monat LIKE '4'
+AND (k.Tag LIKE '1' OR k.Tag LIKE '2'
+OR k.Tag LIKE '3' OR k.Tag LIKE '4');
+
+4.5.2 A5 Was hat "Gernot Christ" im April 2021 alles eingekauft? 
+
+SELECT artikel.Name, karte.Familienname, karte.Vorname
+FROM artikel JOIN belegzeile ON artikel.EAN = belegzeile.EAN
+JOIN kauf ON belegzeile.KAUFNR = kauf.KAUFNR JOIN karte ON kauf.ZNR = karte.ZNR 
+WHERE karte.Familienname LIKE 'Christ'
+AND karte.Vorname LIKE 'Gernot' AND kauf.Jahr LIKE '2021'
+AND kauf.Monat LIKE '4';
+
+4.5.2 A6 und wie viel von jedem Artikel jeweils?
+
+SELECT artikel.Name, COUNT(artikel.Name) AS Anzahl,
+karte.Familienname, karte.Vorname
+FROM artikel JOIN belegzeile ON artikel.EAN = belegzeile.EAN
+JOIN kauf ON belegzeile.KAUFNR = kauf.KAUFNRJOIN karte ON kauf.ZNR = karte.ZNR 
+WHERE karte.Familienname LIKE 'Christ'
+AND karte.Vorname LIKE 'Gernot' AND kauf.Jahr LIKE '2021'
+AND kauf.Monat LIKE '4' GROUP BY artikel.Name
+ORDER BY COUNT(artikel.Name);
+
+4.5.3 
+A1 Du kannst sicherlich mit einem SQL-Befehl leicht herausfinden, welche Schokolade gemeint ist!
+SELECT * FROM artikel WHERE Name LIKE '%schokolade%';
+
+A2 Ändere den Befehl so ab, dass du die gesuchten (bzw. alle) Monate sowie die Anzahlen pro Monat angezeigt bekommst
+SELECT COUNT(*) AS Anzahl, k.Monat, k.Jahr, a.Name
+FROM kauf k, belegzeile b, artikel a WHERE k.KAUFNR = b.KAUFNR
+AND a.EAN = b.EAN AND Partner = 'CDK-Markt' AND k.jahr   = 2020
+AND b.EAN = '4000417026002' GROUP BY k.Monat ORDER BY k.Monat;
+
+
+4.5.4
+A1
+SELECT z_karte.ZNR, m_person.PNR, m_person.Name, m_person.Vorname
+FROM z_karte, m_person WHERE z_karte.Familienname = m_person.Name 
+AND z_karte.Vorname = m_person.Vorname;
+
+A2
+SELECT z_karte.ZNR, m_person.PNR, m_person.Name, m_person.Vorname FROM z_karte, m_person 
+WHERE z_karte.Familienname = m_person.Name AND z_karte.Vorname = m_person.Vorname
+AND z_karte.GebDatum= m_person.GebDat AND z_karte.Mail= m_person.Email;
+
+
+
+4.5.5
+
+A1
+SELECT znrpnr.* FROM znrpnr JOIN m_person ON znrpnr. PNR = m_person.PNR
+WHERE m_person.Vorname LIKE 'Carlo' AND m_person.Name LIKE 'Winkelmann';
+
+A2
+SELECT m_person.Name, z_kauf.Partner,
+CONCAT(z_kauf.Tag, '.', z_kauf.Monat, '.', z_kauf.Jahr) AS Date
+FROM m_person JOIN znrpnr ON m_person.PNR = znrpnr.PNR
+JOIN z_karte ON znrpnr.ZNR = z_karte.ZNR JOIN z_kauf ON z_karte.ZNR= z_kauf.ZNR
+WHERE m_person.Vorname LIKE 'Carlo' AND m_person.Name LIKE 'Winkelmann';
+
