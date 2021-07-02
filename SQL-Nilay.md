@@ -320,11 +320,28 @@ Aufgaben zum Kennenlernen der Datenbank
 
 5: SELECT DISTINCT artikel.Name FROM karte, kauf, belegzeile, artikel WHERE karte.ZNR=kauf.ZNR AND kauf.KAUFNR=belegzeile.KAUFNR AND belegzeile.EAN=artikel.EAN AND karte.Familienname='Christ' AND karte.Vorname='Gernot' AND kauf.Monat='4' AND kauf.Jahr='2021'
 
-6: SELECT artikel.Name, COUNT(*) AS Anzahl FROM karte, kauf, belegzeile, artikel WHERE karte.ZNR=kauf.ZNR AND kauf.KAUFNR=belegzeile.KAUFNR AND belegzeile.EAN=artikel.EAN AND karte.Familienname='Christ' AND karte.Vorname='Gernot' AND kauf.Monat=4 AND kauf.Jahr=2021 GROUP BY artikel.Name
+6: `SELECT artikel.Name, COUNT(*) AS Anzahl FROM karte, kauf, belegzeile, artikel WHERE karte.ZNR=kauf.ZNR AND kauf.KAUFNR=belegzeile.KAUFNR AND belegzeile.EAN=artikel.EAN AND karte.Familienname='Christ' AND karte.Vorname='Gernot' AND kauf.Monat=4 AND kauf.Jahr=2021 GROUP BY artikel.Name`
 
 ### 4.5.4
 
-1: SELECT * FROM z_karte, m_person WHERE z_karte.Familienname = m_person.Name AND z_karte.Vorname = m_person.Vorname AND z_karte.GebDatum=m_person.GebDat AND z_karte.Mail=m_person.Email
+1: `SELECT * FROM z_karte, m_person WHERE z_karte.Familienname = m_person.Name AND z_karte.Vorname = m_person.Vorname AND z_karte.GebDatum=m_person.GebDat AND z_karte.Mail=m_person.Email`
+
+2: `SELECT z_karte.ZNR, m_person.PNR, m_person.Name, m_person.Vorname FROM z_karte, m_person WHERE z_karte.Familienname = m_person.Name AND z_karte.Vorname = m_person.Vorname AND z_karte.GebDatum= m_person.GebDat AND z_karte.Mail= m_person.Email;`
+
+
+### 4.5.5
+
+1:  `SELECT znrpnr.* FROM znrpnr JOIN m_person ON znrpnr. PNR = m_person.PNR WHERE m_person.Vorname LIKE 'Carlo' AND m_person.Name LIKE 'Winkelmann';`
+
+2:` SELECT m_person.Name, z_kauf.Partner, CONCAT(z_kauf.Tag, '.', z_kauf.Monat, '.', z_kauf.Jahr) AS Date FROM m_person JOIN znrpnr ON m_person.PNR = znrpnr.PNR JOIN z_karte ON znrpnr.ZNR = z_karte.ZNR JOIN z_kauf ON z_karte.ZNR= z_kauf.ZNR WHERE m_person.Vorname LIKE 'Carlo' AND m_person.Name LIKE 'Winkelmann';`
+
+### 4.5.6
+
+1: `SELECT * FROM m_haushalt, m_person, znrpnr, z_karte, z_kauf WHERE m_haushalt.HNR=m_person.HNR AND m_person.PNR=znrpnr.PNR AND znrpnr.ZNR=z_karte.ZNR AND z_karte.ZNR=z_kauf.ZNR AND m_haushalt.Ort=z_kauf.Ort`
+
+2: `SELECT COUNT(*) AS Anzahl, m_person.PNR, m_person.Name, m_person.Vorname, z_kauf.Ort AS Kaufort, m_haushalt.Ort FROM m_haushalt, m_person, znrpnr, z_karte, z_kauf WHERE m_haushalt.HNR=m_person.HNR AND m_person.PNR=znrpnr.PNR AND znrpnr.ZNR=z_karte.ZNR AND z_karte.ZNR=z_kauf.ZNR AND m_haushalt.Ort<>z_kauf.Ort GROUP BY z_kauf.Ort`
+
+
 
 
 
