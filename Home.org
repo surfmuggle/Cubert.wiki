@@ -14,7 +14,7 @@ Welcome to the Cubert wiki!
 
 ** New Layout
 
-It seems that in orr-mode it is not possible to have a bullet list inside a table cell
+It seems that in org-mode it is not possible to have a bullet list inside a table cell
 
 |Title (id)|  Chapter| Pros | Cons |
 | [[https://developer.mozilla.org/en-US/docs/Learn][Learn web development (dev.moz.org)]] | 1 | * very basic introduction * available in german | * it seem that there are no excersices for the first page |
