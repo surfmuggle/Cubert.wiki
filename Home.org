@@ -1,6 +1,9 @@
 Welcome to the Cubert wiki!
 
 
+
+[[https://www.freecodecamp.org/news/23-free-websites-to-learn-javascript/][freecodecamp - websites to learn js]]
+
 ** Course review pros and cons
 
 
@@ -8,3 +11,13 @@ Welcome to the Cubert wiki!
 |1| + very basic introduction| - contains few code samples that can not be understood by a novice|
 |1| + available in german | + excersices are available |
 |1| - it seem that there are no excersices for the first page |  |
+
+** New Layout
+
+It seems that in orr-mode it is not possible to have a bullet list inside a table cell
+
+|Title (id)|  Chapter| Pros | Cons |
+| [[https://developer.mozilla.org/en-US/docs/Learn][Learn web development (dev.moz.org)]] | 1 | * very basic introduction * available in german | * it seem that there are no excersices for the first page |
+| [[https://fullstackopen.com/en/part0][Fundamentals of Web apps (fullstackopen)]]| 1|  * excersices are available| * contains few code samples that can not be understood by a novice|
+
+
