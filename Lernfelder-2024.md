@@ -1,0 +1,1 @@
+https://www.berufsbildung.nrw.de/cms/bildungsgaenge-bildungsplaene/fachklassen-duales-system-anlage-a/berufe-a-bis-z/fachinformatikerin-fachinformatiker/lf-buefa/lernfelduebersicht-daten-und-prozessanalyse.html
